@@ -10,6 +10,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 16px 0;
+  flex-wrap: wrap;
 }
 .logo {
   font-size: 24px;
@@ -23,6 +24,45 @@
   flex-wrap: wrap;
 }
 .nav a { color: #4b5563; font-weight: 600; }
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.search-input {
+  width: 220px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+}
+.search-input:focus { border-color: #818cf8; }
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cart-badge__count {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #4f46e5;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
 
 .banner {
   background: linear-gradient(135deg, #4f46e5, #7c3aed);
@@ -60,12 +100,55 @@
 }
 
 .products { padding: 40px 0 56px; }
+.products__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
 .products__title { margin: 0; font-size: 30px; }
-.products__text { margin: 8px 0 24px; color: #6b7280; }
+.products__text { margin: 8px 0 0; color: #6b7280; }
+.cart-info {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #374151;
+}
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 24px;
+}
+.filter-btn {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  padding: 9px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.filter-btn.active {
+  background: #4f46e5;
+  color: #fff;
+  border-color: #4f46e5;
+}
 .products__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+}
+.empty {
+  margin: 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  color: #6b7280;
 }
 
 .card {
