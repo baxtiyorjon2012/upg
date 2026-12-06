@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "nomi": "Mexanik klaviatura",
+    "narx": 189000,
+    "rasm": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",
+    "kategoriya": "Klaviatura"
+  },
+  {
+    "id": 2,
+    "nomi": "Simsiz mishka",
+    "narx": 79000,
+    "rasm": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=800&q=80",
+    "kategoriya": "Mishka"
+  },
+  {
+    "id": 3,
+    "nomi": "Simsiz quloqchin",
+    "narx": 229000,
+    "rasm": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+    "kategoriya": "Audio"
+  },
+  {
+    "id": 4,
+    "nomi": "27 dyuym monitor",
+    "narx": 1290000,
+    "rasm": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80",
+    "kategoriya": "Monitor"
+  }
+]
