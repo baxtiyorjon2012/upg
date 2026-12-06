@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "nomi": "Oversize futbolka",
+    "narx": 89000,
+    "toifa": "Futbolka",
+    "rasm": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+    "tavsif": "Yengil va qulay kundalik futbolka."
+  },
+  {
+    "id": 2,
+    "nomi": "Jinsi shim",
+    "narx": 179000,
+    "toifa": "Shim",
+    "rasm": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",
+    "tavsif": "Mustahkam jinsi, har kuni kiyish uchun."
+  },
+  {
+    "id": 3,
+    "nomi": "Hudi",
+    "narx": 199000,
+    "toifa": "Hudi",
+    "rasm": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+    "tavsif": "Salqin kunlar uchun yumshoq hudi."
+  },
+  {
+    "id": 4,
+    "nomi": "Krossovka",
+    "narx": 249000,
+    "toifa": "Oyoq kiyim",
+    "rasm": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+    "tavsif": "Yengil va sport uslubidagi krossovka."
+  },
+  {
+    "id": 5,
+    "nomi": "Kepka",
+    "narx": 59000,
+    "toifa": "Aksessuar",
+    "rasm": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80",
+    "tavsif": "Yozgi uslub uchun oddiy kepka."
+  },
+  {
+    "id": 6,
+    "nomi": "Kurtka",
+    "narx": 299000,
+    "toifa": "Kurtka",
+    "rasm": "https://images.unsplash.com/photo-1520975958225-5f5f6f6f0d31?auto=format&fit=crop&w=800&q=80",
+    "tavsif": "Shamolga chidamli yengil kurtka."
+  }
+]
