@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f2f2d"/>
+      <stop offset="100%" stop-color="#184a45"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1c524d"/>
+      <stop offset="100%" stop-color="#133a36"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="45%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="steelDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="counter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="28" fill="url(#bg)"/>
+  <rect x="36" y="36" width="728" height="420" rx="18" fill="url(#wall)"/>
+  <!-- Floor -->
+  <path d="M0 456H800V600H0V456Z" fill="#0b2220"/>
+  <!-- Upper cabinets -->
+  <rect x="275" y="64" width="145" height="110" rx="8" fill="#0f3330" stroke="#2dd4bf" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="428" y="64" width="145" height="110" rx="8" fill="#0f3330" stroke="#2dd4bf" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="581" y="64" width="145" height="110" rx="8" fill="#0f3330" stroke="#2dd4bf" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Under-cabinet ambient light -->
+  <rect x="280" y="174" width="442" height="58" fill="url(#glow)"/>
+  <!-- Smart Side-by-Side Fridge -->
+  <rect x="74" y="88" width="176" height="368" rx="14" fill="url(#steel)"/>
+  <line x1="162" y1="92" x2="162" y2="452" stroke="#64748b" stroke-width="3"/>
+  <rect x="148" y="160" width="6" height="110" rx="3" fill="#475569"/>
+  <rect x="170" y="160" width="6" height="110" rx="3" fill="#475569"/>
+  <!-- Dispenser & Display -->
+  <rect x="92" y="168" width="46" height="86" rx="8" fill="#0f172a"/>
+  <rect x="102" y="178" width="26" height="14" rx="4" fill="#14b8a6" fill-opacity="0.35"/>
+  <text x="115" y="189" text-anchor="middle" fill="#5eead4" font-family="sans-serif" font-size="9" font-weight="700">-18°</text>
+  <rect x="104" y="204" width="22" height="38" rx="4" fill="#1e293b"/>
+  <!-- Countertop -->
+  <rect x="268" y="294" width="466" height="18" rx="4" fill="url(#counter)"/>
+  <!-- Lower cabinets & Built-in Oven -->
+  <rect x="275" y="312" width="145" height="144" rx="6" fill="#0f3330" stroke="#1f4d48" stroke-width="2"/>
+  <rect x="428" y="312" width="145" height="144" rx="8" fill="#1e293b"/>
+  <rect x="442" y="324" width="117" height="22" rx="4" fill="#0f172a"/>
+  <circle cx="460" cy="335" r="4" fill="#14b8a6"/>
+  <circle cx="540" cy="335" r="4" fill="#f59e0b"/>
+  <rect x="442" y="354" width="117" height="84" rx="8" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+  <rect x="454" y="366" width="93" height="60" rx="4" fill="#f97316" fill-opacity="0.18"/>
+  <rect x="466" y="350" width="69" height="4" rx="2" fill="#cbd5e1"/>
+  <rect x="581" y="312" width="145" height="144" rx="6" fill="url(#steelDark)"/>
+  <rect x="593" y="322" width="121" height="12" rx="3" fill="#0f172a"/>
+  <!-- Coffee Machine on Counter -->
+  <rect x="315" y="218" width="70" height="76" rx="10" fill="#1e293b"/>
+  <rect x="323" y="226" width="54" height="24" rx="5" fill="#0f172a"/>
+  <circle cx="350" cy="238" r="7" fill="#14b8a6"/>
+  <rect x="336" y="264" width="28" height="26" rx="4" fill="#f8fafc"/>
+  <rect x="342" y="254" width="16" height="10" rx="2" fill="#94a3b8"/>
+  <!-- Smart Kettle -->
+  <path d="M635 232C635 225 641 220 648 220H678C685 220 691 225 691 232L696 286C696 290 692 294 688 294H638C634 294 630 290 630 286L635 232Z" fill="url(#steel)"/>
+  <path d="M691 236H704C708 236 710 240 710 245V268C710 273 707 277 702 277H694" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+  <rect x="649" y="246" width="28" height="16" rx="4" fill="#0f172a"/>
+  <text x="663" y="257" text-anchor="middle" fill="#5eead4" font-family="sans-serif" font-size="8" font-weight="700">100°</text>
+  <!-- Microwave -->
+  <rect x="448" y="228" width="122" height="66" rx="10" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+  <rect x="458" y="238" width="76" height="46" rx="6" fill="#1e293b"/>
+  <rect x="542" y="238" width="20" height="46" rx="4" fill="#14b8a6" fill-opacity="0.16"/>
+  <circle cx="552" cy="252" r="4" fill="#14b8a6"/>
+  <circle cx="552" cy="268" r="4" fill="#f59e0b"/>
+</svg>

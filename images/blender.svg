@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f2f6f4"/>
+      <stop offset="100%" stop-color="#e3ece8"/>
+    </linearGradient>
+    <linearGradient id="jar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <ellipse cx="300" cy="396" rx="105" ry="16" fill="#0f172a" fill-opacity="0.14"/>
+  <!-- Lid -->
+  <rect x="234" y="64" width="132" height="22" rx="10" fill="#0f172a"/>
+  <rect x="272" y="50" width="56" height="18" rx="6" fill="#334155"/>
+  <!-- Glass Jar -->
+  <path d="M224 86H376L354 268H246L224 86Z" fill="url(#jar)" stroke="#94a3b8" stroke-width="3"/>
+  <!-- Handle -->
+  <path d="M372 108H402C412 108 418 116 418 128V224C418 236 410 244 398 244H358" stroke="#334155" stroke-width="12" stroke-linecap="round"/>
+  <!-- Smoothie inside -->
+  <path d="M236 164H364L352 264H248L236 164Z" fill="#0d9488" fill-opacity="0.24"/>
+  <!-- Blades -->
+  <path d="M268 244L332 232M268 232L332 244" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+  <!-- Base -->
+  <path d="M226 268H374L388 380C389 388 383 394 375 394H225C217 394 211 388 212 380L226 268Z" fill="#0f172a"/>
+  <!-- Dial -->
+  <circle cx="300" cy="332" r="28" fill="#1e293b" stroke="#0d9488" stroke-width="4"/>
+  <circle cx="300" cy="332" r="14" fill="#cbd5e1"/>
+  <circle cx="300" cy="292" r="5" fill="#2dd4bf"/>
+</svg>

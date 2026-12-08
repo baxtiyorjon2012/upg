@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0f5f4"/>
+      <stop offset="100%" stop-color="#dfeae7"/>
+    </linearGradient>
+    <radialGradient id="top" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Dock station -->
+  <rect x="224" y="64" width="152" height="90" rx="16" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="242" y="80" width="116" height="14" rx="7" fill="#0d9488"/>
+  <!-- Robot Vacuum Shadow -->
+  <ellipse cx="300" cy="348" rx="158" ry="42" fill="#0f172a" fill-opacity="0.16"/>
+  <!-- Robot Vacuum Base -->
+  <ellipse cx="300" cy="290" rx="154" ry="88" fill="#1e293b"/>
+  <ellipse cx="300" cy="272" rx="154" ry="84" fill="url(#top)" stroke="#475569" stroke-width="3"/>
+  <!-- LiDAR turret -->
+  <ellipse cx="300" cy="242" rx="44" ry="26" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+  <ellipse cx="300" cy="236" rx="34" ry="18" fill="#134e4a"/>
+  <circle cx="300" cy="236" r="8" fill="#2dd4bf"/>
+  <!-- Accent ring -->
+  <ellipse cx="300" cy="272" rx="122" ry="64" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Side brushes -->
+  <line x1="160" y1="312" x2="128" y2="338" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+  <line x1="160" y1="312" x2="138" y2="348" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+  <line x1="440" y1="312" x2="472" y2="338" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+  <line x1="440" y1="312" x2="462" y2="348" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+</svg>

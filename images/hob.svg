@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f1f5f4"/>
+      <stop offset="100%" stop-color="#e3ebe9"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Perspective Induction Cooktop -->
+  <path d="M126 114H474L514 344H86L126 114Z" fill="url(#glass)" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 4 Induction Zones -->
+  <ellipse cx="215" cy="182" rx="56" ry="32" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <ellipse cx="385" cy="182" rx="46" ry="26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <ellipse cx="205" cy="272" rx="48" ry="28" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <ellipse cx="395" cy="272" rx="60" ry="34" stroke="#f97316" stroke-width="3"/>
+  <ellipse cx="395" cy="272" rx="34" ry="18" fill="#f97316" fill-opacity="0.22"/>
+  <!-- Touch Slider -->
+  <rect x="200" y="318" width="200" height="16" rx="8" fill="#0f172a"/>
+  <circle cx="240" cy="326" r="4" fill="#2dd4bf"/>
+  <circle cx="280" cy="326" r="4" fill="#f59e0b"/>
+  <rect x="304" y="323" width="60" height="6" rx="3" fill="#2dd4bf"/>
+</svg>

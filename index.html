@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="KOMPY.UZ — kompyuter uchun hamma narsa: klaviatura, mishka, quloqchin, monitor va boshqa aksessuarlar. Uzum marketdan arzon narxlarda.">
-    <title>KOMPY.UZ — Kompyuter uchun hamma narsa arzon</title>
+    <meta name="description" content="TEXNOUY.UZ — zamonaviy maishiy texnika do'koni: muzlatgichlar, kir yuvish mashinalari, konditsionerlar, televizorlar va oshxona texnikasi.">
+    <title>TEXNOUY.UZ — Uy va oshxona uchun maishiy texnika</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="rgb-on" data-page="home" data-base=".">
 
-    <!-- Ustki ma'lumot chiziq -->
+    <!-- Ustki ma'lumot chizig'i -->
     <div class="topbar">
         <div class="container topbar__inner">
-            <span>🚚 Butun O'zbekiston bo'ylab 24 soatda yetkazib berish</span>
+            <span>🚚 Toshkentda <span class="topbar__highlight">bepul yetkazish</span> • <span class="topbar__promo">🎁 Promokod: TEXNO10 (-10%)</span></span>
             <span class="topbar__right">☎ +998 90 123 45 67 &nbsp;•&nbsp; Har kuni 09:00–21:00</span>
         </div>
     </div>
@@ -23,74 +23,101 @@
     <!-- Sarlavha -->
     <header class="header" id="top">
         <div class="container header__inner">
-            <a href="#top" class="logo" aria-label="KOMPY.UZ bosh sahifa">
-                <span class="logo__icon">K</span>
-                <span class="logo__text">KOMPY<span>.UZ</span></span>
+            <a href="#top" class="logo" aria-label="TEXNOUY.UZ bosh sahifa">
+                <span class="logo__icon">T</span>
+                <span class="logo__text">TEXNOUY<span>.UZ</span></span>
             </a>
 
             <nav class="nav" id="nav">
                 <a href="#categories">Katalog</a>
-                <a href="#products">Mahsulotlar</a>
+                <a href="#products">Texnikalar</a>
                 <a href="#deals">Aksiyalar</a>
-                <a href="#about">Biz haqimizda</a>
+                <a href="#about">Afzalliklar</a>
+                <a href="savat/index.html" data-route="savat">Savat</a>
             </nav>
 
             <div class="header__actions">
                 <label class="search">
                     <span>⌕</span>
-                    <input type="search" id="searchInput" placeholder="Mahsulot qidirish..." aria-label="Mahsulot qidirish">
+                    <input type="search" id="searchInput" placeholder="Texnika yoki brend..." aria-label="Mahsulot qidirish">
                 </label>
-                <button class="cart-btn" id="cartBtn" aria-label="Savatni ochish">
-                    🛒 <span class="cart-btn__count" id="cartCount">0</span>
+                <button type="button" class="rgb-toggle" id="rgbToggleBtn" aria-pressed="true" title="Kompyuter kuleridek yorqin RGB svetni yoqish/o'chirish">
+                    <span class="rgb-toggle__dot"></span>
+                    <span>RGB Svet: ON</span>
                 </button>
-                <button class="menu-btn" id="menuBtn" aria-label="Menyu">☰</button>
+                <button type="button" class="icon-pill" id="favToggleBtn" aria-label="Sevimlilar">
+                    ♥ <span id="favCount">0</span>
+                </button>
+                <button type="button" class="cart-btn" id="cartBtn" aria-label="Savatni ochish">
+                    🛒 Savat <span class="cart-btn__count" id="cartCount">0</span>
+                </button>
+                <button type="button" class="menu-btn" id="menuBtn" aria-label="Menyu">☰</button>
             </div>
         </div>
     </header>
 
     <main>
-        <!-- Zamonaviy banner -->
+        <!-- Showroom Hero + ARGB Kuler Chiroqlari -->
         <section class="hero">
-            <div class="hero__blob hero__blob--one"></div>
-            <div class="hero__blob hero__blob--two"></div>
+            <div class="rgb-orb rgb-orb--1"></div>
+            <div class="rgb-orb rgb-orb--2"></div>
+            <div class="rgb-orb rgb-orb--3"></div>
+
             <div class="container hero__inner">
-                                <div class="hero__content">
-                    <span class="hero__badge">2026 yil eng yaxshi taklifi</span>
-                    <h1>Kompyuter uchun <em>hamma narsa</em></h1>
-                    <p>Klaviatura, mishka, quloqchin va boshqa aksessuarlar. Sifatli, arzon va tez yetkazib beriladi.</p>
+                <div class="hero__content">
+                    <span class="hero__badge">✦ 24+ model • ARGB Kuler chiroqli yangi dizayn</span>
+                    <h1>Uyingiz uchun <em>aqlli</em> maishiy texnika</h1>
+                    <p>Muzlatgichlar, kir yuvish mashinalari, konditsionerlar, changyutgichlar va oshxona texnikalari. Har bir mahsulot haqida to‘liq ma’lumot va taqqoslash imkoniyati.</p>
+
+                    <div class="flash-bar">
+                        <span class="flash-bar__pulse"></span>
+                        <span>Kun chegirmalari tugashiga:</span>
+                        <strong id="flashTimer">05:42:19</strong>
+                    </div>
+
                     <div class="hero__buttons">
-                        <a href="#products" class="btn btn--light">Xarid qilish →</a>
-                        <a href="#categories" class="btn btn--ghost">Katalog ko'rish</a>
+                        <a href="#products" class="btn btn--light">Katalogni ko‘rish →</a>
+                        <a href="#deals" class="btn btn--outline-light">0% Bo‘lib to‘lash</a>
                     </div>
                     <div class="hero__stats">
-                        <div><strong>1200+</strong><span>mahsulot turi</span></div>
-                        <div><strong>30%</strong><span>gacha tejamkorlik</span></div>
-                        <div><strong>24/7</strong><span>qo'llab-quvvatlash</span></div>
+                        <div><strong>24+ model</strong><span>barcha bo‘limlarda</span></div>
+                        <div><strong>0% foiz</strong><span>12 oygacha muddatli to‘lov</span></div>
+                        <div><strong>3 yilgacha</strong><span>rasmiy servis kafolati</span></div>
                     </div>
                 </div>
 
-                <div class="hero__visual">
-                    <div class="hero__main-photo">
-                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1100&q=85" alt="Zamonaviy noutbuk va ish stoli" loading="eager">
+                <div class="hero__showroom">
+                    <div class="rgb-frame">
+                        <div class="hero__scene">
+                            <img src="images/hero-kitchen.svg" alt="Zamonaviy aqlli oshxona texnikalari">
+                        </div>
                     </div>
-                    <div class="hero__float hero__float--top">
-                        <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=200&q=80" alt="Simsiz mishka">
-                        <div><small>Mishka</small><strong>79 000 so'm</strong></div>
+
+                    <div class="hero__spotlight-wrap">
+                        <div class="hero__spotlight" id="heroSpotlight" data-product-id="fridge-samsung-nofrost" role="button" tabindex="0">
+                            <img id="spotlightImg" src="images/fridge.svg" alt="Kun taklifi">
+                            <div class="hero__spotlight-meta">
+                                <span class="hero__spotlight-tag" id="spotlightTag">Kun taklifi • -17%</span>
+                                <h3 id="spotlightTitle">Samsung Side-by-Side No-Frost 617L</h3>
+                                <strong id="spotlightPrice">11 490 000 so'm</strong>
+                            </div>
+                            <div class="spotlight-nav">
+                                <button type="button" id="spotlightPrev" aria-label="Oldingi taklif">‹</button>
+                                <button type="button" id="spotlightNext" aria-label="Keyingi taklif">›</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="hero__float hero__float--bottom">
-                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=200&q=80" alt="Quloqchin">
-                        <div><small>Quloqchin</small><strong>229 000 so'm</strong></div>
-                    </div>
-                    <div class="hero__sticker">Uzumdan<br><strong>ARZON</strong> 🔥</div>
                 </div>
             </div>
         </section>
 
-        <!-- Afzalliklar chiziq -->
-        <div class="ticker">
-            <div class="ticker__track">
-                <span>⚡ Tez yetkazib berish</span><i>✦</i><span>✅ 100% original mahsulot</span><i>✦</i><span>💳 Online to'lash qulay</span><i>✦</i><span>🔁 7 kun ichida qaytarish</span><i>✦</i>
-                <span>⚡ Tez yetkazib berish</span><i>✦</i><span>✅ 100% original mahsulot</span><i>✦</i><span>💳 Online to'lash qulay</span><i>✦</i><span>🔁 7 kun ichida qaytarish</span><i>✦</i>
+        <!-- Ishonch tasmasi -->
+        <div class="trust-strip">
+            <div class="container trust-strip__grid">
+                <div class="trust-strip__item"><span>🛡️</span><div><strong>Rasmiy kafolat</strong><br>Servis markazi cheki bilan</div></div>
+                <div class="trust-strip__item"><span>⚖️</span><div><strong>Yonma-yon taqqoslash</strong><br>3 tagacha modelni solishtiring</div></div>
+                <div class="trust-strip__item"><span>💳</span><div><strong>Qulay to‘lov</strong><br>UzCard, Humo, Naqd va Bo‘lib to‘lash</div></div>
+                <div class="trust-strip__item"><span>🎁</span><div><strong>TEXNO10 promokodi</strong><br>Savatda qo‘shimcha -10% chegirma</div></div>
             </div>
         </div>
 
@@ -99,54 +126,12 @@
             <div class="container">
                 <div class="section__head">
                     <div>
-                        <span class="eyebrow">KATEGORIYALAR</span>
-                        <h2>Nima qidiryapsiz?</h2>
+                        <span class="eyebrow">Katalog</span>
+                        <h2>Uy va oshxona bo‘limlari</h2>
                     </div>
-                    <p>Kompyuter va gaming uchun kerakli hamma narsa — bir katalogda.</p>
+                    <p>8 ta toifa va 24 ta zamonaviy maishiy texnika — istalgan mahsulotni tanlab batafsil ma’lumot oling.</p>
                 </div>
-
-                <div class="category-grid">
-                    <a class="category-card" href="#products" data-filter="klaviatura">
-                        <span class="category-card__img"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=420&q=80" alt="Klaviatura"></span>
-                        <span class="category-card__title">Klaviatura</span>
-                        <span class="category-card__count">24 ta mahsulot →</span>
-                    </a>
-                    <a class="category-card" href="#products" data-filter="mishka">
-                        <span class="category-card__img"><img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=420&q=80" alt="Mishka"></span>
-                        <span class="category-card__title">Mishka</span>
-                        <span class="category-card__count">18 ta mahsulot →</span>
-                    </a>
-                    <a class="category-card" href="#products" data-filter="audio">
-                        <span class="category-card__img"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=420&q=80" alt="Quloqchin"></span>
-                        <span class="category-card__title">Quloqchin</span>
-                        <span class="category-card__count">32 ta mahsulot →</span>
-                    </a>
-                    <a class="category-card" href="#products" data-filter="monitor">
-                        <span class="category-card__img"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=420&q=80" alt="Monitor"></span>
-                        <span class="category-card__title">Monitor</span>
-                        <span class="category-card__count">15 ta mahsulot →</span>
-                    </a>
-                    <a class="category-card" href="#products" data-filter="noutbuk">
-                        <span class="category-card__img"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=420&q=80" alt="Noutbuk"></span>
-                        <span class="category-card__title">Noutbuk</span>
-                        <span class="category-card__count">21 ta mahsulot →</span>
-                    </a>
-                    <a class="category-card" href="#products" data-filter="komponent">
-                        <span class="category-card__img"><img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=420&q=80" alt="Videokarta"></span>
-                        <span class="category-card__title">Komponentlar</span>
-                        <span class="category-card__count">46 ta mahsulot →</span>
-                    </a>
-                    <a class="category-card" href="#products" data-filter="komponent">
-                        <span class="category-card__img"><img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=420&q=80" alt="Operativ xotira"></span>
-                        <span class="category-card__title">Xotira va SSD</span>
-                        <span class="category-card__count">29 ta mahsulot →</span>
-                    </a>
-                    <a class="category-card" href="#products" data-filter="aksessuar">
-                        <span class="category-card__img"><img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=420&q=80" alt="Streaming aksessuari"></span>
-                        <span class="category-card__title">Aksessuarlar</span>
-                        <span class="category-card__count">38 ta mahsulot →</span>
-                    </a>
-                </div>
+                <div class="category-grid" id="categoryGrid"></div>
             </div>
         </section>
 
@@ -155,210 +140,86 @@
             <div class="container">
                 <div class="section__head">
                     <div>
-                        <span class="eyebrow">ENG SO'DIGANLAR</span>
-                        <h2>Narxlari Uzumdan arzon 🔥</h2>
+                        <span class="eyebrow">Kengaytirilgan katalog</span>
+                        <h2>Maishiy texnika katalogi</h2>
                     </div>
-                    <p>Har bir mahsulot sifatli, kafolatli va eng yaxshi narxda.</p>
+                    <p>Ma’lumot olish uchun kartani bosing yoki <strong>⚖</strong> tugmasi bilan modellarni solishtiring.</p>
                 </div>
 
-                <div class="filters" id="filters">
-                    <button class="filter is-active" data-filter="all">Hammasi</button>
-                    <button class="filter" data-filter="klaviatura">⌨ Klaviatura</button>
-                    <button class="filter" data-filter="mishka">🖱 Mishka</button>
-                    <button class="filter" data-filter="audio">🎧 Audio</button>
-                    <button class="filter" data-filter="monitor">🖥 Monitor</button>
-                    <button class="filter" data-filter="noutbuk">💻 Noutbuk</button>
-                    <button class="filter" data-filter="komponent">⚙ Komponentlar</button>
-                    <button class="filter" data-filter="aksessuar">✨ Aksessuarlar</button>
+                <div class="quick-tags" id="quickTags">
+                    <span class="quick-tags__label">Tezkor qidiruv:</span>
+                    <button type="button" class="quick-tag" data-quick-query="Samsung">Samsung</button>
+                    <button type="button" class="quick-tag" data-quick-query="Bosch">Bosch</button>
+                    <button type="button" class="quick-tag" data-quick-query="Inverter">Inverter</button>
+                    <button type="button" class="quick-tag" data-quick-query="No-Frost">No-Frost</button>
+                    <button type="button" class="quick-tag" data-quick-query="4K">4K TV</button>
+                    <button type="button" class="quick-tag" data-quick-query="Kofemashina">Kofemashina</button>
+                    <button type="button" class="quick-tag" data-quick-query="">Barchasi</button>
                 </div>
 
-                <div class="product-grid" id="productGrid">
+                <div class="catalog-toolbar">
+                    <div class="filters" id="filters">
+                        <button type="button" class="filter is-active" data-filter="all">Hammasi</button>
+                        <button type="button" class="filter" data-filter="muzlatgich">❄️ Muzlatgich</button>
+                        <button type="button" class="filter" data-filter="kir-yuvish">🫧 Kir yuvish</button>
+                        <button type="button" class="filter" data-filter="konditsioner">💨 Konditsioner</button>
+                        <button type="button" class="filter" data-filter="televizor">📺 Televizor</button>
+                        <button type="button" class="filter" data-filter="oshxona">☕ Oshxona</button>
+                        <button type="button" class="filter" data-filter="changyutgich">🤖 Changyutgich</button>
+                        <button type="button" class="filter" data-filter="iqlim">🌿 Iqlim</button>
+                        <button type="button" class="filter" data-filter="idish-yuvish">🍽️ Idish yuvish</button>
+                    </div>
 
-                    <article class="product" data-category="klaviatura" data-name="Mexanik klaviatura RK R87">
-                        <div class="product__media">
-                            <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80" alt="Mexanik klaviatura" loading="lazy">
-                            <span class="product__sale">-27%</span>
-                            <button class="product__like" aria-label="Sevimlilarga qo'shish">♡</button>
-                        </div>
-                        <div class="product__body">
-                            <span class="product__tag">Uzumdan arzon</span>
-                            <h3>Mexanik klaviatura RK R87</h3>
-                            <div class="product__rating">★★★★★ <span>4.9 (128 baho)</span></div>
-                            <div class="product__price"><strong>189 000 so'm</strong><del>259 000 so'm</del></div>
-                            <p class="product__compare">Uzum marketda: 239 000 so'm</p>
-                            <button class="add-btn" data-name="Mexanik klaviatura RK R87" data-price="189000">Savatga qo'shish</button>
-                        </div>
-                    </article>
-
-                    <article class="product" data-category="mishka" data-name="Simsiz mishka M220 Silent">
-                        <div class="product__media">
-                            <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=700&q=80" alt="Simsiz mishka" loading="lazy">
-                            <span class="product__sale">-34%</span>
-                            <button class="product__like" aria-label="Sevimlilarga qo'shish">♡</button>
-                        </div>
-                        <div class="product__body">
-                            <span class="product__tag">Uzumdan arzon</span>
-                            <h3>Simsiz mishka M220 Silent</h3>
-                            <div class="product__rating">★★★★★ <span>4.8 (96 baho)</span></div>
-                            <div class="product__price"><strong>79 000 so'm</strong><del>119 000 so'm</del></div>
-                            <p class="product__compare">Uzum marketda: 109 000 so'm</p>
-                            <button class="add-btn" data-name="Simsiz mishka M220 Silent" data-price="79000">Savatga qo'shish</button>
-                        </div>
-                    </article>
-
-                    <article class="product" data-category="audio" data-name="Simsiz quloqchin Cloud III">
-                        <div class="product__media">
-                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80" alt="Simsiz quloqchin" loading="lazy">
-                            <span class="product__sale">-34%</span>
-                            <button class="product__like" aria-label="Sevimlilarga qo'shish">♡</button>
-                        </div>
-                        <div class="product__body">
-                            <span class="product__tag">Uzumdan arzon</span>
-                            <h3>Simsiz quloqchin Cloud III</h3>
-                            <div class="product__rating">★★★★★ <span>4.9 (214 baho)</span></div>
-                            <div class="product__price"><strong>229 000 so'm</strong><del>349 000 so'm</del></div>
-                            <p class="product__compare">Uzum marketda: 319 000 so'm</p>
-                            <button class="add-btn" data-name="Simsiz quloqchin Cloud III" data-price="229000">Savatga qo'shish</button>
-                        </div>
-                    </article>
-
-                    <article class="product" data-category="monitor" data-name='27" IPS monitor 165Hz'>
-                        <div class="product__media">
-                            <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80" alt="IPS monitor" loading="lazy">
-                            <span class="product__sale">-24%</span>
-                            <button class="product__like" aria-label="Sevimlilarga qo'shish">♡</button>
-                        </div>
-                        <div class="product__body">
-                            <span class="product__tag">Uzumdan arzon</span>
-                            <h3>27" IPS monitor 165Hz</h3>
-                            <div class="product__rating">★★★★★ <span>4.8 (71 baho)</span></div>
-                            <div class="product__price"><strong>1 290 000 so'm</strong><del>1 690 000 so'm</del></div>
-                            <p class="product__compare">Uzum marketda: 1 590 000 so'm</p>
-                            <button class="add-btn" data-name="27 dyshm IPS monitor 165Hz" data-price="1290000">Savatga qo'shish</button>
-                        </div>
-                    </article>
-
-                    <article class="product" data-category="noutbuk" data-name="Noutbuk 15.6 Ryzen 5 / 16GB">
-                        <div class="product__media">
-                            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80" alt="Noutbuk" loading="lazy">
-                            <span class="product__sale">-21%</span>
-                            <button class="product__like" aria-label="Sevimlilarga qo'shish">♡</button>
-                        </div>
-                        <div class="product__body">
-                            <span class="product__tag">Uzumdan arzon</span>
-                            <h3>Noutbuk 15.6 Ryzen 5 / 16GB</h3>
-                            <div class="product__rating">★★★★★ <span>4.9 (58 baho)</span></div>
-                            <div class="product__price"><strong>4 890 000 so'm</strong><del>6 200 000 so'm</del></div>
-                            <p class="product__compare">Uzum marketda: 5 750 000 so'm</p>
-                            <button class="add-btn" data-name="Noutbuk 15.6 Ryzen 5 / 16GB" data-price="4890000">Savatga qo'shish</button>
-                        </div>
-                    </article>
-
-                    <article class="product" data-category="audio" data-name="Bluetooth kolonka Bass Pro">
-                        <div class="product__media">
-                            <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80" alt="Bluetooth kolonka" loading="lazy">
-                            <span class="product__sale">-35%</span>
-                            <button class="product__like" aria-label="Sevimlilarga qo'shish">♡</button>
-                        </div>
-                        <div class="product__body">
-                            <span class="product__tag">Uzumdan arzon</span>
-                            <h3>Bluetooth kolonka Bass Pro</h3>
-                            <div class="product__rating">★★★★★ <span>4.7 (143 baho)</span></div>
-                            <div class="product__price"><strong>149 000 so'm</strong><del>229 000 so'm</del></div>
-                            <p class="product__compare">Uzum marketda: 209 000 so'm</p>
-                            <button class="add-btn" data-name="Bluetooth kolonka Bass Pro" data-price="149000">Savatga qo'shish</button>
-                        </div>
-                    </article>
-
-                    <article class="product" data-category="komponent" data-name="Videokarta RTX 4060 8GB">
-                        <div class="product__media">
-                            <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=700&q=80" alt="Videokarta" loading="lazy">
-                            <span class="product__sale">-18%</span>
-                            <button class="product__like" aria-label="Sevimlilarga qo'shish">♡</button>
-                        </div>
-                        <div class="product__body">
-                            <span class="product__tag">Uzumdan arzon</span>
-                            <h3>Videokarta RTX 4060 8GB</h3>
-                            <div class="product__rating">★★★★★ <span>4.9 (87 baho)</span></div>
-                            <div class="product__price"><strong>3 350 000 so'm</strong><del>4 100 000 so'm</del></div>
-                            <p class="product__compare">Uzum marketda: 3 890 000 so'm</p>
-                            <button class="add-btn" data-name="Videokarta RTX 4060 8GB" data-price="3350000">Savatga qo'shish</button>
-                        </div>
-                    </article>
-
-                    <article class="product" data-category="komponent" data-name="Operativ xotira 16GB DDR4">
-                        <div class="product__media">
-                            <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=700&q=80" alt="Operativ xotira" loading="lazy">
-                            <span class="product__sale">-31%</span>
-                            <button class="product__like" aria-label="Sevimlilarga qo'shish">♡</button>
-                        </div>
-                        <div class="product__body">
-                            <span class="product__tag">Uzumdan arzon</span>
-                            <h3>Operativ xotira 16GB DDR4</h3>
-                            <div class="product__rating">★★★★★ <span>4.8 (64 baho)</span></div>
-                            <div class="product__price"><strong>219 000 so'm</strong><del>319 000 so'm</del></div>
-                            <p class="product__compare">Uzum marketda: 289 000 so'm</p>
-                            <button class="add-btn" data-name="Operativ xotira 16GB DDR4" data-price="219000">Savatga qo'shish</button>
-                        </div>
-                    </article>
-
-                    <article class="product" data-category="aksessuar" data-name="Streaming ring light 18">
-                        <div class="product__media">
-                            <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=700&q=80" alt="Ring light" loading="lazy">
-                            <span class="product__sale">-32%</span>
-                            <button class="product__like" aria-label="Sevimlilarga qo'shish">♡</button>
-                        </div>
-                        <div class="product__body">
-                            <span class="product__tag">Uzumdan arzon</span>
-                            <h3>Streaming ring light 18"</h3>
-                            <div class="product__rating">★★★★★ <span>4.7 (112 baho)</span></div>
-                            <div class="product__price"><strong>129 000 so'm</strong><del>189 000 so'm</del></div>
-                            <p class="product__compare">Uzum marketda: 175 000 so'm</p>
-                            <button class="add-btn" data-name="Streaming ring light 18" data-price="129000">Savatga qo'shish</button>
-                        </div>
-                    </article>
-
-                    <article class="product" data-category="aksessuar" data-name="Veb-kamera 1080p Full HD">
-                        <div class="product__media">
-                            <img src="https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=700&q=80" alt="Veb-kamera" loading="lazy">
-                            <span class="product__sale">-33%</span>
-                            <button class="product__like" aria-label="Sevimlilarga qo'shish">♡</button>
-                        </div>
-                        <div class="product__body">
-                            <span class="product__tag">Uzumdan arzon</span>
-                            <h3>Veb-kamera 1080p Full HD</h3>
-                            <div class="product__rating">★★★★★ <span>4.6 (49 baho)</span></div>
-                            <div class="product__price"><strong>99 000 so'm</strong><del>149 000 so'm</del></div>
-                            <p class="product__compare">Uzum marketda: 139 000 so'm</p>
-                            <button class="add-btn" data-name="Veb-kamera 1080p Full HD" data-price="99000">Savatga qo'shish</button>
-                        </div>
-                    </article>
-
+                    <div class="toolbar-right">
+                        <span class="results-count" id="resultsCount">24 ta mahsulot</span>
+                        <select class="sort-select" id="sortSelect" aria-label="Saralash">
+                            <option value="default">Ommabopligi bo‘yicha</option>
+                            <option value="price-asc">Arzonidan qimmatiga</option>
+                            <option value="price-desc">Qimmatidan arzoniga</option>
+                            <option value="discount">Chegirmasi katta</option>
+                        </select>
+                    </div>
                 </div>
-                <p class="no-results" id="noResults" hidden>Hech narsa topilmadi 😕 Boshqa so'z bilan sinab ko'ring.</p>
+
+                <div class="product-grid" id="productGrid"></div>
+                <p class="no-results" id="noResults" hidden>So‘rovingiz bo‘yicha texnika topilmadi 😕 Boshqa bo‘lim yoki so‘z bilan sinab ko‘ring.</p>
             </div>
         </section>
 
-        <!-- Reklama bloklari -->
+        <!-- Yaqinda ko'rilganlar -->
+        <section class="recent-section" id="recentSection" hidden>
+            <div class="container">
+                <div class="section__head" style="margin-bottom:18px;">
+                    <div>
+                        <span class="eyebrow">Sizning tarixingiz</span>
+                        <h2 style="font-size:1.5rem;">Yaqinda ko‘rilgan texnikalar</h2>
+                    </div>
+                </div>
+                <div class="recent-strip" id="recentStrip"></div>
+            </div>
+        </section>
+
+        <!-- Aksiyalar -->
         <section class="section deals" id="deals">
             <div class="container deals__grid">
-                <div class="deal-card deal-card--gaming">
+                <div class="deal-card deal-card--teal">
                     <div>
-                        <span class="deal-card__label">GAMING TO'PLAMI</span>
-                        <h3>O'yin dunyosiga<br>tayyor bo'ling</h3>
-                        <p>Klaviatura + mishka + quloqchin birga olinganda <strong>-15%</strong> chegirma.</p>
-                        <a href="#products" class="btn btn--light">To'plamni ko'rish →</a>
+                        <span class="deal-card__label">MUDDATLI TO‘LOV 0%</span>
+                        <h3>Bugun oling,<br>12 oyda bo‘lib to‘lang</h3>
+                        <p>Boshlang‘ich to‘lovsiz va ortiqcha ustamalarsiz pasport orqali tezkor rasmiylashtirish.</p>
+                        <a href="#products" class="btn btn--light">Modellar ro‘yxati →</a>
                     </div>
-                    <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=520&q=85" alt="Gaming uskunalari">
+                    <img src="images/washer.svg" alt="Kir yuvish mashinasi aksiyasi">
                 </div>
-                <div class="deal-card deal-card--office">
+
+                <div class="deal-card deal-card--warm">
                     <div>
-                        <span class="deal-card__label">OFIS UCHUN</span>
-                        <h3>Ish stolINGIZNI<br>yangilang</h3>
-                        <p>Monitor va aksessuarlarda haftaning maxsus narxlari.</p>
-                        <a href="#products" class="btn btn--dark">Tanlash →</a>
+                        <span class="deal-card__label">PROMOKOD: TEXNO10</span>
+                        <h3>Savatda qo‘shimcha<br>-10% chegirma oling</h3>
+                        <p>Buyurtma berishdan oldin savat sahifasida <strong>TEXNO10</strong> kodini kiriting va narxni pasaytiring.</p>
+                        <a href="savat/index.html" data-route="savat" class="btn btn--dark">Savatga o‘tish →</a>
                     </div>
-                    <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=520&q=85" alt="Ofis monitori">
+                    <img src="images/airfryer.svg" alt="Oshxona texnikasi aksiyasi">
                 </div>
             </div>
         </section>
@@ -368,187 +229,158 @@
             <div class="container">
                 <div class="section__head section__head--center">
                     <div>
-                        <span class="eyebrow">NEGA BIZ?</span>
-                        <h2>Ishonchli tanlov</h2>
+                        <span class="eyebrow">Nega TEXNOUY.UZ?</span>
+                        <h2>Uyingiz uchun ishonchli hamkor</h2>
                     </div>
-                    <p>Minglab mijozlar allaqachon KOMPY.UZ dan xarid qilishni tanlagan.</p>
+                    <p>Original maishiy texnikalar, shaffof narxlar va uy eshigigacha ehtiyotkor yetkazib berish.</p>
                 </div>
                 <div class="features">
-                    <div class="feature"><span>🚚</span><h3>Tez yetkazish</h3><p>Toshkentda bugun, viloyatlarda 24 soat ichida.</p></div>
-                    <div class="feature"><span>💰</span><h3>Eng yaxshi narx</h3><p>Narxlarni har kuni tekshiramiz — Uzumdan arzon.</p></div>
-                    <div class="feature"><span>🛡️</span><h3>Kafolat va ishonch</h3><p>Barcha mahsulotlarga rasmiy kafolat va chek.</p></div>
-                    <div class="feature"><span>🎧</span><h3>Yordam 24/7</h3><p>Tanlashdan tortib sozlashgacha yoningizdamiz.</p></div>
+                    <div class="feature"><span>🚚</span><h3>Eshikkacha yetkazish</h3><p>Katta texnikalarni ham qavatga bepul ko‘tarib kiramiz.</p></div>
+                    <div class="feature"><span>🛠️</span><h3>Mutaxassis ko‘magi</h3><p>Har bir texnikaning o‘lchami va quvvatini tanlashda yordam.</p></div>
+                    <div class="feature"><span>✅</span><h3>100% Original</h3><p>Faqat rasmiy distribyutorlardan sertifikatlangan mahsulotlar.</p></div>
+                    <div class="feature"><span>📞</span><h3>24/7 Aloqa</h3><p>Buyurtma holati va servis bo‘yicha doimiy qo‘llab-quvvatlash.</p></div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Savat paneli -->
+    <!-- Suzuvchi taqqoslash paneli -->
+    <div class="compare-bar" id="compareBar" hidden>
+        <span class="compare-bar__text" id="compareBarText">0 ta texnika tanlandi</span>
+        <button type="button" class="btn btn--accent" id="compareOpenBtn" style="padding:8px 14px;font-size:12px;">Taqqoslash →</button>
+        <button type="button" class="compare-bar__clear" id="compareClearBtn">Tozalash</button>
+    </div>
+
+    <!-- Taqqoslash modali -->
+    <div class="modal-backdrop" id="compareModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+        <div class="product-modal">
+            <button type="button" class="product-modal__close" id="compareCloseBtn" aria-label="Yopish">✕</button>
+            <span class="eyebrow">Yonma-yon solishtirish</span>
+            <h2 id="compareTitle" style="margin-bottom:8px;">Texnikalarni taqqoslash</h2>
+            <div class="compare-table-wrap" id="compareTableWrap"></div>
+        </div>
+    </div>
+
+    <!-- Mahsulot tanlanganda ma'lumot beruvchi modal -->
+    <div class="modal-backdrop" id="productModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="product-modal">
+            <button type="button" class="product-modal__close" id="modalCloseBtn" aria-label="Yopish">✕</button>
+            <div class="product-modal__grid">
+                <div>
+                    <div class="product-modal__visual">
+                        <img id="modalImg" src="images/fridge.svg" alt="">
+                        <div class="product-modal__badges">
+                            <span class="product__sale" id="modalSale">-20%</span>
+                            <span class="product__energy" id="modalEnergy">A+++</span>
+                        </div>
+                        <div class="product-modal__stock">✓ Omborda mavjud • Toshkentda bugun yetkaziladi</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="product-modal__meta">
+                        <span class="product-modal__brand" id="modalBrand">SAMSUNG</span>
+                        <span>•</span>
+                        <span id="modalCategory">Muzlatgich</span>
+                    </div>
+                    <h2 class="product-modal__title" id="modalTitle">Mahsulot nomi</h2>
+                    <div class="product-modal__rating" id="modalRating">★★★★★ <span>4.9</span></div>
+
+                    <div class="product-modal__price-box">
+                        <div class="product-modal__price-row">
+                            <strong id="modalPrice">0 so'm</strong>
+                            <del id="modalOldPrice">0 so'm</del>
+                        </div>
+                        <div class="product-modal__save" id="modalSave"></div>
+                        <div class="installment-calc">
+                            <div class="installment-pills" id="installmentPills">
+                                <button type="button" class="installment-pill" data-months="3">3 oy</button>
+                                <button type="button" class="installment-pill" data-months="6">6 oy</button>
+                                <button type="button" class="installment-pill is-active" data-months="12">12 oy (0%)</button>
+                                <button type="button" class="installment-pill" data-months="24">24 oy</button>
+                            </div>
+                            <div class="product-modal__installment" id="modalInstallment"></div>
+                        </div>
+                    </div>
+
+                    <p class="product-modal__desc" id="modalDesc"></p>
+                    <ul class="product-modal__highlights" id="modalHighlights"></ul>
+
+                    <div class="variant-group">
+                        <span class="variant-group__label">Rangni tanlang:</span>
+                        <div class="variant-pills" id="modalVariants"></div>
+                    </div>
+
+                    <div class="product-modal__actions">
+                        <div class="qty-stepper">
+                            <button type="button" id="modalQtyMinus" aria-label="Kamaytirish">−</button>
+                            <span id="modalQtyValue">1</span>
+                            <button type="button" id="modalQtyPlus" aria-label="Oshirish">+</button>
+                        </div>
+                        <button type="button" class="btn btn--primary" style="flex:1;height:46px;" id="modalAddBtn">Savatga qo‘shish</button>
+                        <button type="button" class="product__like product-modal__fav-btn" id="modalFavBtn" aria-label="Sevimlilar">♡</button>
+                    </div>
+
+                    <div class="specs-box">
+                        <h4>Texnik xususiyatlari</h4>
+                        <div class="specs-grid" id="modalSpecs"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Savat yon paneli -->
     <div class="overlay" id="overlay"></div>
     <aside class="cart-drawer" id="cartDrawer" aria-label="Savat">
         <div class="cart-drawer__head">
             <h2>Savatingiz <span id="drawerCount">(0)</span></h2>
-            <button id="closeCart" aria-label="Yopish">✕</button>
+            <button type="button" id="closeCart" aria-label="Yopish">✕</button>
         </div>
         <div class="cart-drawer__list" id="cartList">
-            <p class="cart-empty">Hali hech narsa qo'shilmadi. Mahsulotlardan tanlang 😊</p>
+            <p class="cart-empty">Savatingiz hozircha bo‘sh. Katalogdan texnika tanlang 😊</p>
         </div>
         <div class="cart-drawer__foot">
             <div class="cart-total"><span>Jami:</span><strong id="cartTotal">0 so'm</strong></div>
-            <button class="btn btn--primary" id="checkoutBtn">Buyurtma berish</button>
+            <button type="button" class="btn btn--accent btn--full" id="drawerCheckoutBtn">Buyurtma berish →</button>
+            <a href="savat/index.html" id="drawerCartLink" class="btn btn--outline btn--full">Savat sahifasiga o‘tish</a>
         </div>
     </aside>
 
-    <div class="toast" id="toast">✅ Savatga qo'shildi</div>
+    <div class="toast" id="toast">✅ Savatga qo‘shildi</div>
 
     <!-- Alt qism -->
     <footer class="footer">
         <div class="container footer__grid">
             <div class="footer__brand">
-                <a href="#top" class="logo"><span class="logo__icon">K</span><span class="logo__text">KOMPY<span>.UZ</span></span></a>
-                <p>Kompyuter uchun hamma narsa — arzon, sifatli va tez yetkazib beriladi.</p>
-                <div class="footer__pay">💳 UzCard &nbsp; • &nbsp; Humo &nbsp; • &nbsp; Naqd</div>
+                <a href="#top" class="logo"><span class="logo__icon">T</span><span class="logo__text">TEXNOUY<span>.UZ</span></span></a>
+                <p>Uy va oshxona uchun zamonaviy maishiy texnika — rasmiy kafolat, qulay narx va tez yetkazib berish.</p>
+                <div class="footer__pay">💳 UzCard &nbsp;•&nbsp; Humo &nbsp;•&nbsp; Muddatli to‘lov &nbsp;•&nbsp; Naqd</div>
             </div>
             <div>
                 <h4>Katalog</h4>
-                <a href="#products">Klaviaturalar</a>
-                <a href="#products">Mishkalar</a>
-                <a href="#products">Quloqchinlar</a>
-                <a href="#products">Monitorlar</a>
+                <a href="#products">Muzlatgichlar</a>
+                <a href="#products">Kir yuvish mashinalari</a>
+                <a href="#products">Konditsionerlar</a>
+                <a href="#products">Oshxona texnikasi</a>
             </div>
             <div>
-                <h4>Yordam</h4>
+                <h4>Xaridorlarga</h4>
+                <a href="savat/index.html" data-route="savat">Savat sahifasi</a>
+                <a href="buyurtma/index.html" data-route="buyurtma">Buyurtma berish</a>
                 <a href="#about">Yetkazib berish</a>
-                <a href="#about">Qaytarish shartlari</a>
-                <a href="#about">To'lash usullari</a>
-                <a href="#about">Biz bilan bog'lanish</a>
+                <a href="#about">Kafolat shartlari</a>
             </div>
             <div>
-                <h4>Bog'lanish</h4>
+                <h4>Bog‘lanish</h4>
                 <a href="tel:+998901234567">☎ +998 90 123 45 67</a>
-                <a href="mailto:info@kompy.uz">✉ info@kompy.uz</a>
-                <p>Toshkent sh., Amir Temur ko'chasi, 12</p>
+                <a href="mailto:info@texnouy.uz">✉ info@texnouy.uz</a>
+                <p>Toshkent sh., Bunyodkor shoh ko‘chasi, 45</p>
             </div>
         </div>
-        <div class="container footer__bottom">© 2026 KOMPY.UZ. Barcha huquqlar himoyalangan.</div>
+        <div class="container footer__bottom">© 2026 TEXNOUY.UZ — Maishiy texnika do‘koni. Barcha huquqlar himoyalangan.</div>
     </footer>
 
-    <script>
-        const cart = [];
-        const money = n => n.toLocaleString('uz-UZ').replace(/,/g, ' ') + " so'm";
-        const cartCount = document.getElementById('cartCount');
-        const drawerCount = document.getElementById('drawerCount');
-        const cartTotal = document.getElementById('cartTotal');
-        const cartList = document.getElementById('cartList');
-        const drawer = document.getElementById('cartDrawer');
-        const overlay = document.getElementById('overlay');
-        const toast = document.getElementById('toast');
-
-        function renderCart() {
-            const totalCount = cart.reduce((s, i) => s + i.qty, 0);
-            cartCount.textContent = totalCount;
-            drawerCount.textContent = '(' + totalCount + ')';
-            cartTotal.textContent = money(cart.reduce((s, i) => s + i.qty * i.price, 0));
-            if (!cart.length) {
-                cartList.innerHTML = '<p class="cart-empty">Hali hech narsa qo\'shilmadi. Mahsulotlardan tanlang 😊</p>';
-                return;
-            }
-            cartList.innerHTML = cart.map((item, i) => `
-                <div class="cart-item">
-                    <div class="cart-item__info"><strong>${item.name}</strong><span>${money(item.price)}</span></div>
-                    <div class="cart-item__qty">
-                        <button data-minus="${i}">−</button><span>${item.qty}</span><button data-plus="${i}">+</button>
-                    </div>
-                </div>`).join('');
-        }
-
-        function showToast(text) {
-            toast.textContent = text;
-            toast.classList.add('is-visible');
-            clearTimeout(showToast.timer);
-            showToast.timer = setTimeout(() => toast.classList.remove('is-visible'), 1800);
-        }
-
-        function openCart() { drawer.classList.add('is-open'); overlay.classList.add('is-visible'); }
-        function closeCart() { drawer.classList.remove('is-open'); overlay.classList.remove('is-visible'); }
-
-        document.querySelectorAll('.add-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const name = btn.dataset.name;
-                const price = Number(btn.dataset.price);
-                const found = cart.find(i => i.name === name);
-                if (found) found.qty++; else cart.push({ name, price, qty: 1 });
-                renderCart();
-                showToast('✅ ' + name + ' savatga qo\'shildi');
-                const old = btn.textContent;
-                btn.textContent = '✓ Qo\'shildi';
-                setTimeout(() => btn.textContent = old, 1200);
-            });
-        });
-
-        cartList.addEventListener('click', e => {
-            const plus = e.target.closest('[data-plus]');
-            const minus = e.target.closest('[data-minus]');
-            if (plus) { cart[plus.dataset.plus].qty++; renderCart(); }
-            if (minus) {
-                const i = minus.dataset.minus;
-                cart[i].qty--;
-                if (cart[i].qty <= 0) cart.splice(i, 1);
-                renderCart();
-            }
-        });
-
-        document.getElementById('cartBtn').addEventListener('click', openCart);
-        document.getElementById('closeCart').addEventListener('click', closeCart);
-        overlay.addEventListener('click', closeCart);
-        document.getElementById('checkoutBtn').addEventListener('click', () => {
-            if (!cart.length) { showToast('⚠️ Savatingiz bo\'sh'); return; }
-            showToast('🎉 Buyurtma qabul qilindi! Tez orada bog\'lanamiz.');
-            cart.length = 0; renderCart(); closeCart();
-        });
-
-        // Kategoriya bo'yicha filtrlash
-        const products = [...document.querySelectorAll('.product')];
-        const filters = document.querySelectorAll('.filter');
-        const noResults = document.getElementById('noResults');
-        const searchInput = document.getElementById('searchInput');
-
-        function applyFilters(category, query) {
-            let shown = 0;
-            products.forEach(p => {
-                const matchCat = category === 'all' || p.dataset.category === category;
-                const matchQuery = !query || p.dataset.name.toLowerCase().includes(query) || p.textContent.toLowerCase().includes(query);
-                const visible = matchCat && matchQuery;
-                p.hidden = !visible;
-                if (visible) shown++;
-            });
-            noResults.hidden = shown !== 0;
-        }
-
-        filters.forEach(f => f.addEventListener('click', () => {
-            filters.forEach(x => x.classList.remove('is-active'));
-            f.classList.add('is-active');
-            applyFilters(f.dataset.filter, searchInput.value.trim().toLowerCase());
-        }));
-
-        document.querySelectorAll('.category-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const cat = card.dataset.filter;
-                const target = [...filters].find(f => f.dataset.filter === cat);
-                if (target) target.click();
-            });
-        });
-
-        searchInput.addEventListener('input', () => {
-            const active = document.querySelector('.filter.is-active').dataset.filter;
-            applyFilters(active, searchInput.value.trim().toLowerCase());
-        });
-
-        // Mobil menyu
-        document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('nav').classList.toggle('is-open'));
-        document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => document.getElementById('nav').classList.remove('is-open')));
-
-        renderCart();
-    </script>
+    <script src="js/app.js"></script>
 </body>
 </html>

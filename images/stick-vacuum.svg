@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f1f5f4"/>
+      <stop offset="100%" stop-color="#e3ebe9"/>
+    </linearGradient>
+    <linearGradient id="wand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <ellipse cx="310" cy="398" rx="130" ry="14" fill="#0f172a" fill-opacity="0.14"/>
+  <!-- Wand -->
+  <path d="M352 132L244 358" stroke="url(#wand)" stroke-width="18" stroke-linecap="round"/>
+  <!-- Floor head -->
+  <rect x="166" y="352" width="136" height="34" rx="12" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+  <rect x="180" y="374" width="108" height="6" rx="3" fill="#2dd4bf"/>
+  <!-- Motor & Cyclone Body -->
+  <rect x="318" y="84" width="102" height="58" rx="22" transform="rotate(24 318 84)" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <!-- Dust bin -->
+  <rect x="310" y="130" width="52" height="72" rx="14" transform="rotate(24 310 130)" fill="#cbd5e1" fill-opacity="0.55" stroke="#64748b" stroke-width="2"/>
+  <!-- Handle & Trigger -->
+  <path d="M394 116L432 132C440 136 442 146 436 154L412 192" stroke="#0f172a" stroke-width="16" stroke-linecap="round"/>
+  <!-- Accent -->
+  <circle cx="372" cy="112" r="14" fill="#ea580c"/>
+</svg>

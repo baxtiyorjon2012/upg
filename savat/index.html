@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savat — TEXNOUY.UZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="rgb-on" data-page="cart" data-base="..">
+
+    <div class="topbar">
+        <div class="container topbar__inner">
+            <span>🚚 Toshkentda <span class="topbar__highlight">bepul yetkazish</span> • <span class="topbar__promo">🎁 Promokod: TEXNO10 (-10%)</span></span>
+            <span class="topbar__right">☎ +998 90 123 45 67</span>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container header__inner">
+            <a href="../index.html" data-route="home" class="logo">
+                <span class="logo__icon">T</span>
+                <span class="logo__text">TEXNOUY<span>.UZ</span></span>
+            </a>
+
+            <nav class="nav" id="nav">
+                <a href="../index.html#categories" data-route="home" data-hash="categories">Katalog</a>
+                <a href="../index.html#products" data-route="home" data-hash="products">Texnikalar</a>
+                <a href="../savat/index.html" data-route="savat" class="is-active">Savat</a>
+                <a href="../buyurtma/index.html" data-route="buyurtma">Buyurtma</a>
+            </nav>
+
+            <div class="header__actions">
+                <button type="button" class="rgb-toggle" id="rgbToggleBtn" aria-pressed="true">
+                    <span class="rgb-toggle__dot"></span>
+                    <span>RGB Svet: ON</span>
+                </button>
+                <a href="../savat/index.html" data-route="savat" class="cart-btn">
+                    🛒 Savat <span class="cart-btn__count" id="cartCount">0</span>
+                </a>
+                <button type="button" class="menu-btn" id="menuBtn" aria-label="Menyu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html" data-route="home">Bosh sahifa</a>
+                <span>/</span>
+                <span>Savat</span>
+            </div>
+            <h1 class="page-title">Savatingiz</h1>
+            <div id="cartPageContent"></div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <footer class="footer">
+        <div class="container footer__bottom" style="border-top:0;margin-top:0;padding-top:0;">
+            © 2026 TEXNOUY.UZ — Maishiy texnika do‘koni.
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>

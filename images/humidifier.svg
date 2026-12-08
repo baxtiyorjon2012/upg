@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0fdfa"/>
+      <stop offset="100%" stop-color="#e3ecea"/>
+    </linearGradient>
+    <linearGradient id="tank" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <ellipse cx="300" cy="390" rx="115" ry="16" fill="#0f172a" fill-opacity="0.14"/>
+  <!-- Mist -->
+  <path d="M286 112C276 88 296 70 288 46" stroke="#14b8a6" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/>
+  <path d="M312 112C322 86 302 68 310 42" stroke="#14b8a6" stroke-opacity="0.6" stroke-width="6" stroke-linecap="round"/>
+  <!-- Top Cap -->
+  <ellipse cx="300" cy="128" rx="76" ry="20" fill="#0f172a"/>
+  <!-- Body -->
+  <rect x="224" y="128" width="152" height="248" rx="34" fill="url(#tank)" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Water window -->
+  <rect x="288" y="182" width="24" height="118" rx="12" fill="#0f766e" fill-opacity="0.22" stroke="#0d9488" stroke-width="2"/>
+  <!-- Display -->
+  <circle cx="300" cy="336" r="22" fill="#0f172a"/>
+  <text x="300" y="341" text-anchor="middle" fill="#2dd4bf" font-family="sans-serif" font-size="12" font-weight="800">55%</text>
+</svg>

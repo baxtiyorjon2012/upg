@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f3f5f4"/>
+      <stop offset="100%" stop-color="#e2ebe8"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <ellipse cx="300" cy="390" rx="125" ry="18" fill="#0f172a" fill-opacity="0.14"/>
+  <!-- Body -->
+  <rect x="190" y="72" width="220" height="308" rx="46" fill="url(#dark)" stroke="#475569" stroke-width="2"/>
+  <!-- Top Touch Panel -->
+  <rect x="220" y="96" width="160" height="72" rx="18" fill="#020617"/>
+  <text x="300" y="138" text-anchor="middle" fill="#f59e0b" font-family="sans-serif" font-size="22" font-weight="800">200°C</text>
+  <circle cx="246" cy="152" r="4" fill="#2dd4bf"/>
+  <circle cx="268" cy="152" r="4" fill="#94a3b8"/>
+  <circle cx="332" cy="152" r="4" fill="#94a3b8"/>
+  <circle cx="354" cy="152" r="4" fill="#94a3b8"/>
+  <!-- Basket seam & window -->
+  <line x1="194" y1="214" x2="406" y2="214" stroke="#475569" stroke-width="3"/>
+  <rect x="226" y="232" width="148" height="76" rx="14" fill="#020617" stroke="#64748b" stroke-width="2"/>
+  <rect x="236" y="242" width="128" height="56" rx="8" fill="#f97316" fill-opacity="0.2"/>
+  <!-- Basket Handle -->
+  <rect x="280" y="274" width="40" height="84" rx="14" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+</svg>

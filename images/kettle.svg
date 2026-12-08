@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f1f5f4"/>
+      <stop offset="100%" stop-color="#e4ece9"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="45%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <ellipse cx="300" cy="386" rx="130" ry="16" fill="#0f172a" fill-opacity="0.14"/>
+  <!-- Base -->
+  <rect x="196" y="354" width="208" height="26" rx="12" fill="#0f172a"/>
+  <!-- Spout -->
+  <path d="M196 146L154 160L188 214Z" fill="#334155"/>
+  <!-- Kettle Body -->
+  <path d="M206 112C206 96 220 86 238 86H354C372 86 386 96 386 112L400 342C400 350 392 354 382 354H210C200 354 192 350 192 342L206 112Z" fill="url(#steel)"/>
+  <!-- Lid -->
+  <rect x="220" y="72" width="152" height="22" rx="10" fill="#cbd5e1"/>
+  <!-- Handle -->
+  <path d="M386 122H426C442 122 452 136 452 154V268C452 286 440 298 424 298H396" stroke="#1e293b" stroke-width="18" stroke-linecap="round"/>
+  <!-- Digital temp display -->
+  <rect x="256" y="196" width="84" height="46" rx="12" fill="#020617" stroke="#334155" stroke-width="2"/>
+  <text x="298" y="226" text-anchor="middle" fill="#2dd4bf" font-family="sans-serif" font-size="18" font-weight="800">100°C</text>
+  <rect x="278" y="310" width="40" height="6" rx="3" fill="#2dd4bf"/>
+</svg>
