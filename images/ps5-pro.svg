@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070d18"/>
+      <stop offset="100%" stop-color="#111b2e"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="led" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <ellipse cx="300" cy="396" rx="170" ry="18" fill="#00f5ff" fill-opacity="0.16"/>
+  <!-- PS5 Pro Console Body -->
+  <path d="M210 66C210 56 218 48 228 48H272L284 374H212C204 374 198 368 198 360L210 66Z" fill="url(#plate)"/>
+  <rect x="272" y="54" width="54" height="320" rx="8" fill="#0f172a"/>
+  <path d="M326 48H372C382 48 390 56 390 66L402 360C402 368 396 374 388 374H316L326 48Z" fill="url(#plate)"/>
+  <!-- Triple Pro stripes -->
+  <rect x="206" y="182" width="190" height="5" fill="#0f172a"/>
+  <rect x="206" y="194" width="190" height="5" fill="#0f172a"/>
+  <rect x="206" y="206" width="190" height="5" fill="#0f172a"/>
+  <!-- Signature Blue/Cyan LED Strips -->
+  <rect x="268" y="62" width="5" height="296" rx="2.5" fill="url(#led)"/>
+  <rect x="325" y="62" width="5" height="296" rx="2.5" fill="url(#led)"/>
+  <!-- Stand -->
+  <ellipse cx="300" cy="378" rx="110" ry="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <!-- DualSense Controller in front -->
+  <path d="M358 294C372 284 398 286 418 290C438 286 464 284 478 294C494 306 508 354 494 374C484 386 466 376 456 356H380C370 376 352 386 342 374C328 354 342 306 358 294Z" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <path d="M380 304H456L448 334H388L380 304Z" fill="#0f172a"/>
+  <path d="M382 304L388 334M454 304L448 334" stroke="#00f5ff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="394" cy="342" r="10" fill="#1e293b"/>
+  <circle cx="442" cy="342" r="10" fill="#1e293b"/>
+  <!-- Badge -->
+  <rect x="64" y="54" width="96" height="28" rx="10" fill="#3b82f6" fill-opacity="0.24" stroke="#00f5ff"/>
+  <text x="112" y="72" text-anchor="middle" fill="#a5f3fc" font-family="sans-serif" font-size="12" font-weight="800">PS5 PRO 2TB</text>
+</svg>

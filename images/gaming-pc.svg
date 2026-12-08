@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060913"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="rgb1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f5ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="rgb2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="50%" stop-color="#00f5ff"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <!-- Floor ARGB Reflection -->
+  <ellipse cx="300" cy="400" rx="155" ry="18" fill="#a855f7" fill-opacity="0.28"/>
+  <!-- PC Case -->
+  <rect x="158" y="48" width="284" height="342" rx="18" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+  <!-- Tempered Glass Window -->
+  <rect x="174" y="64" width="206" height="308" rx="12" fill="#020617" stroke="url(#rgb1)" stroke-width="2.5"/>
+  <!-- 3 Front ARGB Cooler Fans -->
+  <circle cx="408" cy="120" r="24" fill="#020617" stroke="url(#rgb1)" stroke-width="5"/>
+  <circle cx="408" cy="120" r="8" fill="#00f5ff"/>
+  <circle cx="408" cy="186" r="24" fill="#020617" stroke="url(#rgb2)" stroke-width="5"/>
+  <circle cx="408" cy="186" r="8" fill="#a855f7"/>
+  <circle cx="408" cy="252" r="24" fill="#020617" stroke="url(#rgb1)" stroke-width="5"/>
+  <circle cx="408" cy="252" r="8" fill="#ec4899"/>
+  <!-- Rear & Top Cooler Fans -->
+  <circle cx="218" cy="138" r="28" fill="#0b1220" stroke="url(#rgb2)" stroke-width="5"/>
+  <circle cx="218" cy="138" r="10" fill="#22d3ee"/>
+  <!-- CPU Liquid Cooler Pump Block -->
+  <rect x="276" y="114" width="52" height="52" rx="14" fill="#0f172a" stroke="url(#rgb1)" stroke-width="4"/>
+  <circle cx="302" cy="140" r="14" stroke="#00f5ff" stroke-width="3"/>
+  <path d="M294 74C294 94 294 102 302 114" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+  <path d="M312 74C312 94 312 102 304 114" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+  <!-- RAM RGB sticks -->
+  <rect x="342" y="108" width="7" height="58" rx="3" fill="url(#rgb1)"/>
+  <rect x="354" y="108" width="7" height="58" rx="3" fill="url(#rgb2)"/>
+  <!-- Massive RTX 5090 GPU -->
+  <rect x="194" y="218" width="172" height="44" rx="8" fill="#1e293b" stroke="url(#rgb1)" stroke-width="2"/>
+  <rect x="210" y="236" width="102" height="8" rx="4" fill="url(#rgb1)"/>
+  <text x="342" y="244" text-anchor="middle" fill="#22d3ee" font-family="sans-serif" font-size="9" font-weight="800">RTX 5090</text>
+  <!-- PSU Shroud -->
+  <rect x="176" y="308" width="202" height="62" rx="8" fill="#0f172a"/>
+  <rect x="194" y="328" width="120" height="22" rx="6" fill="#1e293b"/>
+  <text x="254" y="343" text-anchor="middle" fill="#a5f3fc" font-family="sans-serif" font-size="11" font-weight="800">GTA 6 ULTRA READY</text>
+</svg>

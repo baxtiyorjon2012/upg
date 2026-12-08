@@ -10,6 +10,8 @@
     const PAGE = (document.body && document.body.dataset.page) || 'home';
 
     const CATEGORIES = [
+        { id: 'playstation', title: 'PlayStation', img: 'images/ps5-pro.svg' },
+        { id: 'gaming-pc', title: 'GTA 6 Kuchli PC', img: 'images/gaming-pc.svg' },
         { id: 'muzlatgich', title: 'Muzlatgichlar', img: 'images/fridge.svg' },
         { id: 'kir-yuvish', title: 'Kir yuvish', img: 'images/washer.svg' },
         { id: 'konditsioner', title: 'Konditsionerlar', img: 'images/ac.svg' },
@@ -21,6 +23,242 @@
     ];
 
     const PRODUCTS = [
+        // 0. PlayStation & Konsollar (4)
+        {
+            id: 'ps5-pro-2tb',
+            name: 'Sony PlayStation 5 Pro 2TB (GTA 6 Ready)',
+            brand: 'Sony',
+            category: 'playstation',
+            categoryLabel: 'PlayStation',
+            badge: 'PS5 Pro 2TB',
+            price: 10990000,
+            oldPrice: 12490000,
+            rating: 5.0,
+            reviews: 286,
+            img: 'images/ps5-pro.svg',
+            shortSpec: '2TB Ultra-Fast SSD • 4K 120Hz / 8K • PSSR Ray Tracing',
+            colors: ['Oq / Qora Pro', 'Midnight Black'],
+            description: 'GTA 6 va eng zamonaviy AAA o‘yinlarni maksimal 4K 120Hz va ilg‘or Ray Tracing sifatida ishga tushiruvchi eng kuchli Sony PlayStation 5 Pro konsoli. 2TB tezkor SSD va Wi-Fi 7 bilan.',
+            highlights: [
+                'PSSR (AI Upscaling) — kristalldek tiniq 4K 60/120 FPS',
+                '2TB NVMe SSD — o‘nlab yirik o‘yinlar uchun ulkan xotira',
+                'DualSense Haptic Feedback pulti to‘plamda'
+            ],
+            specs: [
+                ['Ichki xotira', '2 TB Ultra-High Speed SSD'],
+                ['Grafika quvvati', '16.7 TFLOPS RDNA + Ray Tracing'],
+                ['Tasvir chiqishi', '4K 120Hz / 8K HDR10'],
+                ['Tarmoq', 'Wi-Fi 7 + Gigabit LAN'],
+                ['To‘plamda', '1× DualSense pult, HDMI 2.1'],
+                ['Kafolat', '2 yil rasmiy kafolat']
+            ]
+        },
+        {
+            id: 'ps5-slim-1tb',
+            name: 'Sony PlayStation 5 Slim 1TB + 2 ta DualSense',
+            brand: 'Sony',
+            category: 'playstation',
+            categoryLabel: 'PlayStation',
+            badge: '2× Pult',
+            price: 7490000,
+            oldPrice: 8590000,
+            rating: 4.9,
+            reviews: 342,
+            img: 'images/ps5-pro.svg',
+            shortSpec: '1TB SSD • 2 ta original DualSense • 4K HDR',
+            colors: ['Oq klassik'],
+            description: 'Do‘stlar va oila bilan birga FC 26, Mortal Kombat va GTA o‘ynash uchun tayyor 2 ta original DualSense pultli PlayStation 5 Slim to‘plami.',
+            highlights: [
+                'Ixcham va yengil Slim korpus (30% kichikroq)',
+                '2 ta original DualSense simsiz geympad',
+                '3D Tempest AudioTex ovoz effekti'
+            ],
+            specs: [
+                ['Ichki xotira', '1 TB NVMe SSD'],
+                ['Protsessor', 'AMD Zen 2 (8 yadro)'],
+                ['Tasvir', '4K 120Hz gacha'],
+                ['Pultlar soni', '2 dona DualSense'],
+                ['Diskovod', 'Ultra HD Blu-ray'],
+                ['Kafolat', '2 yil rasmiy kafolat']
+            ]
+        },
+        {
+            id: 'ps5-pro-oled-bundle',
+            name: 'PS5 Pro 2TB + 55" 4K QLED TV Gaming To‘plam',
+            brand: 'Sony + Hisense',
+            category: 'playstation',
+            categoryLabel: 'PlayStation',
+            badge: 'Mega To‘plam',
+            price: 16290000,
+            oldPrice: 19980000,
+            rating: 5.0,
+            reviews: 64,
+            img: 'images/ps5-pro.svg',
+            shortSpec: 'PS5 Pro 2TB + 55" 4K QLED 120Hz Game Mode',
+            colors: ['Qora / Oq To‘plam'],
+            description: 'Uyingizda haqiqiy o‘yin kinoteatri yaratish uchun PS5 Pro 2TB konsoli va 55 dyuymli 4K QLED televizor birgalikda maxsus chegirmali narxda.',
+            highlights: [
+                'Alohida olgandan 3 690 000 so‘m arzonroq',
+                'HDMI 2.1 kabeli va VRR / ALLM qo‘llab-quvvatlashi',
+                'Bepul yetkazib berish va sozlab berish'
+            ],
+            specs: [
+                ['Konsol', 'Sony PS5 Pro 2TB'],
+                ['Televizor', 'Hisense 55" 4K QLED'],
+                ['O‘yin rejimi', '120Hz / Dolby Vision'],
+                ['Pult', 'DualSense Wireless'],
+                ['Yetkazish', 'Toshkentda bugun bepul'],
+                ['Kafolat', '2 yil to‘liq kafolat']
+            ]
+        },
+        {
+            id: 'ps-vr2-edge',
+            name: 'PlayStation VR2 + DualSense Edge Pro To‘plam',
+            brand: 'Sony',
+            category: 'playstation',
+            categoryLabel: 'PlayStation',
+            badge: '4K OLED VR',
+            price: 9290000,
+            oldPrice: 10800000,
+            rating: 4.9,
+            reviews: 51,
+            img: 'images/dualsense.svg',
+            shortSpec: '4K HDR OLED VR • Eye Tracking • DualSense Edge',
+            colors: ['Oq / Qora Pro'],
+            description: 'Virtual reallik olamiga sho‘ng‘ish uchun 4K OLED PS VR2 shlemi va almashtiriladigan stiklar hamda orqa tugmalarga ega professional DualSense Edge pulti.',
+            highlights: [
+                'Har bir ko‘z uchun 2000×2040 OLED 120Hz ekran',
+                'Ko‘z harakatini kuzatish (Eye Tracking) texnologiyasi',
+                'DualSense Edge pro-geympad qattiq g‘ilofi bilan'
+            ],
+            specs: [
+                ['VR Ekran', '4K HDR OLED (120Hz)'],
+                ['Ko‘rish burchagi', '110° keng panorama'],
+                ['Kuzatuv', '4 ta kamera + Eye Tracking'],
+                ['Pro Pult', 'DualSense Edge (orqa tugmalar)'],
+                ['Ulanish', 'Bitta USB-C kabel (PS5 uchun)'],
+                ['Kafolat', '1 yil rasmiy kafolat']
+            ]
+        },
+
+        // 0b. GTA 6 Kuchli PC & Flagship Kompyuterlar (4)
+        {
+            id: 'pc-gta6-titan-5090',
+            name: 'TEXNOUY TITAN X90 — RTX 5090 32GB / Ryzen 9 9950X3D',
+            brand: 'Custom Flagship',
+            category: 'gaming-pc',
+            categoryLabel: 'GTA 6 Kuchli PC',
+            badge: 'GTA 6 ULTRA',
+            price: 49900000,
+            oldPrice: 56500000,
+            rating: 5.0,
+            reviews: 47,
+            img: 'images/gaming-pc.svg',
+            shortSpec: 'RTX 5090 32GB • 64GB DDR5 • 4TB Gen5 SSD • ARGB Suvli sovutish',
+            colors: ['ARGB Qora Shisha', 'ARGB Oq Snow'],
+            description: 'Dunyodagi eng kuchli zamonaviy flagman kompyuter! GTA 6 ni 4K Ultra + Path Tracing rejimida 120+ FPS da ko‘tarish, 8K video montaj va sun’iy intellekt loyihalari uchun yig‘ilgan monstr.',
+            highlights: [
+                'NVIDIA GeForce RTX 5090 32GB GDDR7 — mutlaq rekord quvvat',
+                'AMD Ryzen 9 9950X3D (16 yadro) + 360mm ARGB LCD suvli sovutish',
+                '7 ta sinxron yorqin ARGB kuler + panoramali shisha korpus'
+            ],
+            specs: [
+                ['Videokarta', 'RTX 5090 32GB GDDR7'],
+                ['Protsessor', 'Ryzen 9 9950X3D (5.7 GHz)'],
+                ['Operativ xotira', '64GB DDR5 6400MHz ARGB'],
+                ['SSD Xotira', '4TB PCIe 5.0 NVMe (14 000 MB/s)'],
+                ['Blok pitaniya', '1200W 80+ Platinum ATX 3.1'],
+                ['Kafolat', '3 yil rasmiy servis']
+            ]
+        },
+        {
+            id: 'pc-gta6-apex-5080',
+            name: 'CYBER APEX G80 — RTX 5080 16GB / Core Ultra 9 285K',
+            brand: 'Custom Pro',
+            category: 'gaming-pc',
+            categoryLabel: 'GTA 6 Kuchli PC',
+            badge: 'RTX 5080',
+            price: 31900000,
+            oldPrice: 36400000,
+            rating: 4.9,
+            reviews: 82,
+            img: 'images/gaming-pc.svg',
+            shortSpec: 'RTX 5080 16GB • Core Ultra 9 • 48GB DDR5 • ARGB',
+            colors: ['ARGB Qora Titan'],
+            description: 'GTA 6, Cyberpunk 2077 va barcha zamonaviy o‘yinlarni 2K/4K Ultra sozlamalarda DLSS 4 bilan o‘ynash hamda striming uchun eng optimal zamonaviy kompyuter.',
+            highlights: [
+                'RTX 5080 16GB GDDR7 — DLSS 4 Multi-Frame Generation',
+                'Intel Core Ultra 9 285K (24 yadro) + Z890 plata',
+                'Yorqin ARGB kulerlar va sokin 360mm radiator'
+            ],
+            specs: [
+                ['Videokarta', 'RTX 5080 16GB GDDR7'],
+                ['Protsessor', 'Intel Core Ultra 9 285K (24 yadro)'],
+                ['Operativ xotira', '48GB DDR5 6400MHz'],
+                ['SSD Xotira', '2TB PCIe 5.0 NVMe SSD'],
+                ['Sovutish', '360mm ARGB Liquid + 6× Fan'],
+                ['Kafolat', '3 yil rasmiy kafolat']
+            ]
+        },
+        {
+            id: 'pc-gta6-nova-4090',
+            name: 'PHANTOM PRO 4090 — RTX 4090 24GB / Ryzen 7 9800X3D',
+            brand: 'Custom Gaming',
+            category: 'gaming-pc',
+            categoryLabel: 'GTA 6 Kuchli PC',
+            badge: '9800X3D',
+            price: 34500000,
+            oldPrice: 39200000,
+            rating: 4.9,
+            reviews: 109,
+            img: 'images/gaming-pc.svg',
+            shortSpec: 'RTX 4090 24GB • Ryzen 7 9800X3D • 32GB DDR5 • ARGB',
+            colors: ['ARGB Qora'],
+            description: 'O‘yinlar uchun eng tezkor 3D V-Cache protsessori Ryzen 7 9800X3D va afsonaviy RTX 4090 24GB videokartasi bilan yig‘ilgan ultra-kuchli gaming kompyuter.',
+            highlights: [
+                'Ryzen 7 9800X3D — e-sport va GTA 6 uchun maksimal FPS',
+                '24GB VRAM — 4K teksturalar va Unreal Engine 5 uchun',
+                'Boshqariladigan ARGB yoritish tizimi'
+            ],
+            specs: [
+                ['Videokarta', 'RTX 4090 24GB GDDR6X'],
+                ['Protsessor', 'AMD Ryzen 7 9800X3D'],
+                ['Operativ xotira', '32GB DDR5 6000MHz CL30'],
+                ['SSD Xotira', '2TB Samsung 990 Pro NVMe'],
+                ['Blok pitaniya', '1000W 80+ Gold'],
+                ['Kafolat', '3 yil rasmiy kafolat']
+            ]
+        },
+        {
+            id: 'laptop-rog-strix-5090',
+            name: 'ASUS ROG Strix SCAR 18 (2026) — RTX 5090 / 64GB',
+            brand: 'ASUS ROG',
+            category: 'gaming-pc',
+            categoryLabel: 'GTA 6 Kuchli PC',
+            badge: '240Hz Mini-LED',
+            price: 41900000,
+            oldPrice: 46800000,
+            rating: 5.0,
+            reviews: 39,
+            img: 'images/gaming-laptop.svg',
+            shortSpec: '18" 240Hz Mini-LED • RTX 5090 24GB • Core Ultra 9 • RGB',
+            colors: ['Off Black RGB'],
+            description: 'Stol kompyuteridan qolishmaydigan dunyodagi eng kuchli zamonaviy noutbuk. 18 dyuymli Nebula HDR Mini-LED ekran, suyuq metall sovutish va 360° Aura Sync RGB chiroqlari bilan.',
+            highlights: [
+                '18" 2.5K 240Hz Nebula HDR Mini-LED (1100 nit yorqinlik)',
+                'RTX 5090 Laptop GPU + Intel Core Ultra 9 275HX',
+                'Tri-Fan sovutish + Per-Key RGB klaviatura va lightbar'
+            ],
+            specs: [
+                ['Videokarta', 'RTX 5090 24GB (175W TGP)'],
+                ['Protsessor', 'Intel Core Ultra 9 275HX'],
+                ['Ekran', '18" 2560×1600 240Hz Mini-LED'],
+                ['Xotira', '64GB DDR5 + 2TB PCIe 5.0 SSD'],
+                ['Tarmoq', 'Wi-Fi 7 + Thunderbolt 5'],
+                ['Kafolat', '2 yil xalqaro kafolat']
+            ]
+        },
+
         // 1. Muzlatgichlar (3)
         {
             id: 'fridge-samsung-nofrost',
@@ -1186,7 +1424,7 @@
         }
 
         // 2. Hero Spotlight Karuseli (3 ta kun taklifi)
-        const spotlightIds = ['fridge-samsung-nofrost', 'vacuum-roborock-s8', 'coffee-delonghi-magnifica'];
+        const spotlightIds = ['pc-gta6-titan-5090', 'ps5-pro-2tb', 'fridge-samsung-nofrost'];
         let spotlightIdx = 0;
 
         function renderSpotlight() {
