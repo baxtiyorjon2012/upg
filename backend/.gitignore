@@ -1,0 +1,8 @@
+# Python virtual muhit
+.venv/
+
+# Python kesh fayllari
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
