@@ -2,10 +2,22 @@
 # Ishga tushirish: fastapi dev main.py  (yoki: uvicorn main:app --reload)
 
 from fastapi import FastAPI, HTTPException, Query, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Mahsulot(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "id": 12,
+                "nomi": "Samsung EcoBubble 9 kg + AddWash",
+                "toifa": "Kir yuvish mashinasi",
+                "narx": 6790000,
+                "mashhur": False,
+            }
+        }
+    )
+
     id: int = Field(description="Mahsulotning unikal raqami")
     nomi: str = Field(description="Mahsulot nomi")
     toifa: str = Field(description="Mahsulot toifasi")
@@ -13,8 +25,49 @@ class Mahsulot(BaseModel):
     mashhur: bool = Field(default=False, description="Mashhur bo'lsa True")
 
 
+class HolatJavobi(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "xabar": "TEXNOUY.UZ do'koni API ishlayapti",
+                "mahsulotlar_soni": 11,
+                "hujjatlar": "/docs",
+            }
+        }
+    )
+
+    xabar: str = Field(description="API holati haqida xabar")
+    mahsulotlar_soni: int = Field(description="Ro'yxatdagi mahsulotlar soni")
+    hujjatlar: str = Field(description="Hujjatlar manzili")
+
+
+class StatistikaJavobi(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "mahsulotlar_soni": 11,
+                "ortacha_narx": 10834545,
+            }
+        }
+    )
+
+    mahsulotlar_soni: int = Field(description="Ro'yxatdagi mahsulotlar soni")
+    ortacha_narx: int = Field(description="Mahsulotlarning o'rtacha narxi, so'mda")
+
+
 class MahsulotYaratish(BaseModel):
     """Yangi mahsulot qo'shish uchun ma'lumotlar (id avtomatik beriladi)."""
+
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "nomi": "Samsung EcoBubble 9 kg + AddWash",
+                "toifa": "Kir yuvish mashinasi",
+                "narx": 6790000,
+                "mashhur": False,
+            }
+        }
+    )
 
     nomi: str = Field(min_length=2, max_length=120, description="Mahsulot nomi (kamida 2 ta belgi)")
     toifa: str = Field(min_length=2, max_length=60, description="Mahsulot toifasi (kamida 2 ta belgi)")
@@ -111,7 +164,12 @@ app = FastAPI(
 )
 
 
-@app.get("/", summary="API holati", description="API ishlayotganini va mahsulotlar sonini qaytaradi.")
+@app.get(
+    "/",
+    response_model=HolatJavobi,
+    summary="API holati",
+    description="API ishlayotganini va mahsulotlar sonini qaytaradi.",
+)
 def bosh_sahifa():
     return {
         "xabar": "TEXNOUY.UZ do'koni API ishlayapti",
@@ -141,7 +199,7 @@ def mashhur_mahsulotlar():
     return [m for m in MAHSULOTLAR if m["mashhur"]]
 
 
-@app.get("/statistika", summary="Statistika")
+@app.get("/statistika", response_model=StatistikaJavobi, summary="Statistika")
 def statistika():
     """Mahsulotlar soni va o'rtacha narxni qaytaradi."""
     soni = len(MAHSULOTLAR)
