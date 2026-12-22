@@ -6,7 +6,7 @@
 
 - `frontend/` — React (Vite) do'kon interfeysi.
 - `backend/` — FastAPI (Python) API; virtual muhit `backend/.venv/` (git'ga qo'shilmaydi), kutubxonalar `backend/requirements.txt` da.
-- `backend/main.py` — "Qaldirg'och" mahsulotlari API'si (`/mahsulotlar`, `/mahsulotlar/mashhur`, `/mahsulotlar/{id}`).
+- `backend/main.py` — TEXNOUY.UZ do'koni mahsulotlari API'si (`/mahsulotlar`, `/mahsulotlar/mashhur`, `/mahsulotlar/{id}`).
 
 ## Qoidalar
 

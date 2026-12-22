@@ -1,19 +1,28 @@
-# Qaldirg'och do'koni API
-# Ishga tushirish: uvicorn main:app --reload  (yoki: fastapi dev main.py)
+﻿# TEXNOUY.UZ do'koni API
+# Ishga tushirish: fastapi dev main.py  (yoki: uvicorn main:app --reload)
 
-from fastapi import FastAPI, HTTPException, Query
-from pydantic import BaseModel
+from fastapi import FastAPI, HTTPException, Query, status
+from pydantic import BaseModel, Field
 
 
 class Mahsulot(BaseModel):
-    id: int
-    nomi: str
-    toifa: str
-    narx: int
-    mashhur: bool = False
+    id: int = Field(description="Mahsulotning unikal raqami")
+    nomi: str = Field(description="Mahsulot nomi")
+    toifa: str = Field(description="Mahsulot toifasi")
+    narx: int = Field(description="Narx, so'mda")
+    mashhur: bool = Field(default=False, description="Mashhur bo'lsa True")
 
 
-# Frontend (React) katalogidagi mahsulotlardan har bir toifa uchun bittadan tanlangan 10 ta mahsulot
+class MahsulotYaratish(BaseModel):
+    """Yangi mahsulot qo'shish uchun ma'lumotlar (id avtomatik beriladi)."""
+
+    nomi: str = Field(min_length=2, max_length=120, description="Mahsulot nomi (kamida 2 ta belgi)")
+    toifa: str = Field(min_length=2, max_length=60, description="Mahsulot toifasi (kamida 2 ta belgi)")
+    narx: int = Field(gt=0, le=1_000_000_000, description="Narx so'mda, 0 dan katta bo'lishi kerak")
+    mashhur: bool = Field(default=False, description="Mashhur bo'lsa True")
+
+
+# Frontend (React) katalogidagi mahsulotlardan har bir toifa uchun bittadan tanlangan mahsulotlar
 MAHSULOTLAR: list[dict] = [
     {
         "id": 1,
@@ -85,46 +94,82 @@ MAHSULOTLAR: list[dict] = [
         "narx": 7650000,
         "mashhur": False,
     },
+    {
+        "id": 11,
+        "nomi": "Dyson V12 Detect Slim Simsiz Changyutgich",
+        "toifa": "Changyutgich",
+        "narx": 7490000,
+        "mashhur": True,
+    },
 ]
 
 
 app = FastAPI(
-    title="Qaldirg'och do'koni API",
-    description="Qaldirg'och do'koni mahsulotlari uchun oddiy FastAPI backend.",
+    title="TEXNOUY.UZ do'koni API",
+    description="TEXNOUY.UZ do'koni mahsulotlari uchun oddiy FastAPI backend.",
     version="1.0.0",
 )
 
 
-@app.get("/")
+@app.get("/", summary="API holati", description="API ishlayotganini va mahsulotlar sonini qaytaradi.")
 def bosh_sahifa():
     return {
-        "xabar": "Qaldirg'och do'koni API ishlayapti",
+        "xabar": "TEXNOUY.UZ do'koni API ishlayapti",
         "mahsulotlar_soni": len(MAHSULOTLAR),
         "hujjatlar": "/docs",
     }
 
 
-@app.get("/mahsulotlar", response_model=list[Mahsulot])
+@app.get("/mahsulotlar", response_model=list[Mahsulot], summary="Mahsulotlar ro'yxati")
 def mahsulotlar_royxati(
     toifa: str | None = Query(default=None, description="Toifa nomi bo'yicha filtr"),
+    max_narx: int | None = Query(default=None, gt=0, description="Shu narxdan arzon mahsulotlar"),
 ):
-    """Barcha mahsulotlar; ?toifa=... berilsa — faqat shu toifadagilar."""
-    if toifa is None:
-        return MAHSULOTLAR
-    qidirilgan = toifa.strip().casefold()
-    return [m for m in MAHSULOTLAR if m["toifa"].casefold() == qidirilgan]
+    """Barcha mahsulotlarni qaytaradi. `?toifa=...` va `?max_narx=...` bilan filtrlash mumkin."""
+    natija = MAHSULOTLAR
+    if toifa is not None:
+        qidirilgan = toifa.strip().casefold()
+        natija = [m for m in natija if m["toifa"].casefold() == qidirilgan]
+    if max_narx is not None:
+        natija = [m for m in natija if m["narx"] < max_narx]
+    return natija
 
 
-@app.get("/mahsulotlar/mashhur", response_model=list[Mahsulot])
+@app.get("/mahsulotlar/mashhur", response_model=list[Mahsulot], summary="Mashhur mahsulotlar")
 def mashhur_mahsulotlar():
-    """Faqat mashhur mahsulotlar."""
+    """Faqat mashhur deb belgilangan mahsulotlarni qaytaradi."""
     return [m for m in MAHSULOTLAR if m["mashhur"]]
 
 
-@app.get("/mahsulotlar/{id}", response_model=Mahsulot)
+@app.get("/statistika", summary="Statistika")
+def statistika():
+    """Mahsulotlar soni va o'rtacha narxni qaytaradi."""
+    soni = len(MAHSULOTLAR)
+    ortacha = round(sum(m["narx"] for m in MAHSULOTLAR) / soni) if soni else 0
+    return {"mahsulotlar_soni": soni, "ortacha_narx": ortacha}
+
+
+@app.post(
+    "/mahsulotlar",
+    response_model=Mahsulot,
+    status_code=status.HTTP_201_CREATED,
+    summary="Yangi mahsulot qo'shish",
+)
+def mahsulot_qoshish(yangi: MahsulotYaratish):
+    """Yangi mahsulotni ro'yxatga qo'shadi va unga avtomatik id beradi."""
+    yangi_id = max((m["id"] for m in MAHSULOTLAR), default=0) + 1
+    mahsulot = {"id": yangi_id, **yangi.model_dump()}
+    MAHSULOTLAR.append(mahsulot)
+    return mahsulot
+
+
+@app.get("/mahsulotlar/{id}", response_model=Mahsulot, summary="Bitta mahsulot")
 def bitta_mahsulot(id: int):
-    """Bitta mahsulot; topilmasa 404 va 'Mahsulot topilmadi'."""
+    """Bitta mahsulotni id bo'yicha topadi; topilmasa 404 qaytaradi."""
     for m in MAHSULOTLAR:
         if m["id"] == id:
             return m
-    raise HTTPException(status_code=404, detail="Mahsulot topilmadi")
+    raise HTTPException(
+        status_code=404,
+        detail="Kechirasiz, bu ID bilan mahsulot do'konimizda yo'q",
+    )
