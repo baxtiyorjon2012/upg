@@ -6,3 +6,7 @@ __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
+
+# Maxfiy muhit o'zgaruvchilari (Neon DATABASE_URL)
+.env
+.env.local
