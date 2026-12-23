@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1614"/>
+      <stop offset="100%" stop-color="#142b26"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#bg)"/>
+  <circle cx="200" cy="120" r="86" stroke="#34d399" stroke-opacity="0.25" stroke-width="2"/>
+  <line x1="200" y1="24" x2="200" y2="216" stroke="#34d399" stroke-opacity="0.16" stroke-width="1.5"/>
+  <line x1="90" y1="120" x2="310" y2="120" stroke="#34d399" stroke-opacity="0.16" stroke-width="1.5"/>
+  <path d="M44 128H92L112 114H244L254 118H356V125H254L240 136H176L164 162H144L154 136H104L72 154H44V128Z" fill="#f8fafc"/>
+  <rect x="142" y="92" width="78" height="14" rx="7" fill="#34d399"/>
+  <rect x="166" y="106" width="32" height="8" fill="#0f172a"/>
+  <text x="24" y="34" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="1.5">SNIPER / DMR</text>
+</svg>

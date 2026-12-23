@@ -31,6 +31,7 @@
             <nav class="nav" id="nav">
                 <a href="#categories">Katalog</a>
                 <a href="#products">Texnikalar</a>
+                <a href="#arsenal">Arsenal</a>
                 <a href="#deals">Aksiyalar</a>
                 <a href="#about">Afzalliklar</a>
                 <a href="savat/index.html" data-route="savat">Savat</a>
@@ -89,13 +90,13 @@
                 <div class="hero__showroom">
                     <div class="rgb-frame">
                         <div class="hero__scene">
-                            <img src="images/hero-kitchen.svg" alt="Zamonaviy aqlli oshxona texnikalari">
+                            <img src="images/hero-kitchen.svg" alt="Zamonaviy aqlli oshxona texnikalari" width="800" height="600" fetchpriority="high" decoding="async">
                         </div>
                     </div>
 
                     <div class="hero__spotlight-wrap">
                         <div class="hero__spotlight" id="heroSpotlight" data-product-id="fridge-samsung-nofrost" role="button" tabindex="0">
-                            <img id="spotlightImg" src="images/fridge.svg" alt="Kun taklifi">
+                            <img id="spotlightImg" src="images/fridge.svg" alt="Kun taklifi" width="800" height="600" decoding="async">
                             <div class="hero__spotlight-meta">
                                 <span class="hero__spotlight-tag" id="spotlightTag">Kun taklifi • -17%</span>
                                 <h3 id="spotlightTitle">Samsung Side-by-Side No-Frost 617L</h3>
@@ -201,6 +202,56 @@
             </div>
         </section>
 
+        <!-- Taktik O'yin Arsenali: Barcha Qurollar va Patronlar -->
+        <section class="section arsenal-section" id="arsenal">
+            <div class="container">
+                <div class="section__head">
+                    <div>
+                        <span class="eyebrow">O‘yin ensiklopediyasi va virtual skinlar</span>
+                        <h2>Taktik O‘yin Arsenali: Qurollar va Patronlar</h2>
+                    </div>
+                    <p>Barcha o‘yin qurollari, kalibrlar va patron turlari — zarar, o‘q tezligi va xususiyatlarini ko‘rish uchun istalganini tanlang.</p>
+                </div>
+
+                <div class="arsenal-controls">
+                    <div class="arsenal-tabs" id="arsenalTabs">
+                        <button type="button" class="arsenal-tab is-active" data-arsenal-cat="all">Hammasi</button>
+                        <button type="button" class="arsenal-tab" data-arsenal-cat="ar">AR (Avtomat)</button>
+                        <button type="button" class="arsenal-tab" data-arsenal-cat="sr">Snayper (SR)</button>
+                        <button type="button" class="arsenal-tab" data-arsenal-cat="dmr">DMR</button>
+                        <button type="button" class="arsenal-tab" data-arsenal-cat="smg">SMG</button>
+                        <button type="button" class="arsenal-tab" data-arsenal-cat="shotgun">Shotgun</button>
+                        <button type="button" class="arsenal-tab" data-arsenal-cat="lmg">LMG</button>
+                        <button type="button" class="arsenal-tab" data-arsenal-cat="sidearm">Pistolet &amp; Boshqa</button>
+                        <button type="button" class="arsenal-tab" data-arsenal-cat="ammo">🧨 Patronlar</button>
+                    </div>
+
+                    <label class="arsenal-search">
+                        <span>⌕</span>
+                        <input type="search" id="arsenalSearch" placeholder="Qurol yoki patron qidirish..." aria-label="Arsenal qidirish">
+                    </label>
+                </div>
+
+                <div class="ammo-bar" id="ammoBar">
+                    <span class="ammo-bar__label">Patron bo‘yicha filtr:</span>
+                    <button type="button" class="ammo-pill is-active" data-ammo-filter="all">Barcha kalibrlar</button>
+                    <button type="button" class="ammo-pill" data-ammo-filter="5.56mm">5.56mm</button>
+                    <button type="button" class="ammo-pill" data-ammo-filter="7.62mm">7.62mm</button>
+                    <button type="button" class="ammo-pill" data-ammo-filter="9mm">9mm</button>
+                    <button type="button" class="ammo-pill" data-ammo-filter=".45 ACP">.45 ACP</button>
+                    <button type="button" class="ammo-pill" data-ammo-filter=".300 Magnum">.300 Magnum</button>
+                    <button type="button" class="ammo-pill" data-ammo-filter="12 Gauge">12 Gauge</button>
+                    <button type="button" class="ammo-pill" data-ammo-filter="5.7mm">5.7mm</button>
+                    <button type="button" class="ammo-pill" data-ammo-filter=".50 BMG">.50 BMG</button>
+                    <button type="button" class="ammo-pill" data-ammo-filter="Bolt">Arbalet o‘qi (Bolt)</button>
+                    <button type="button" class="ammo-pill" data-ammo-filter="Flare">Signal o‘qi (Flare)</button>
+                </div>
+
+                <div class="arsenal-grid" id="arsenalGrid"></div>
+                <p class="no-results" id="arsenalEmpty" hidden style="color:#94a3b8;">So‘rovingiz bo‘yicha qurol yoki patron topilmadi.</p>
+            </div>
+        </section>
+
         <!-- Aksiyalar -->
         <section class="section deals" id="deals">
             <div class="container deals__grid">
@@ -211,7 +262,7 @@
                         <p>Boshlang‘ich to‘lovsiz va ortiqcha ustamalarsiz pasport orqali tezkor rasmiylashtirish.</p>
                         <a href="#products" class="btn btn--light">Modellar ro‘yxati →</a>
                     </div>
-                    <img src="images/washer.svg" alt="Kir yuvish mashinasi aksiyasi">
+                    <img src="images/washer.svg" alt="Kir yuvish mashinasi aksiyasi" width="800" height="600" loading="lazy" decoding="async">
                 </div>
 
                 <div class="deal-card deal-card--warm">
@@ -221,7 +272,7 @@
                         <p>Buyurtma berishdan oldin savat sahifasida <strong>TEXNO10</strong> kodini kiriting va narxni pasaytiring.</p>
                         <a href="savat/index.html" data-route="savat" class="btn btn--dark">Savatga o‘tish →</a>
                     </div>
-                    <img src="images/airfryer.svg" alt="Oshxona texnikasi aksiyasi">
+                    <img src="images/airfryer.svg" alt="Oshxona texnikasi aksiyasi" width="800" height="600" loading="lazy" decoding="async">
                 </div>
             </div>
         </section>
@@ -270,7 +321,7 @@
             <div class="product-modal__grid">
                 <div>
                     <div class="product-modal__visual">
-                        <img id="modalImg" src="images/fridge.svg" alt="">
+                        <img id="modalImg" src="images/fridge.svg" alt="" width="800" height="600" loading="lazy" decoding="async">
                         <div class="product-modal__badges">
                             <span class="product__sale" id="modalSale">-20%</span>
                             <span class="product__energy" id="modalEnergy">A+++</span>

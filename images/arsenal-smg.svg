@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#130b20"/>
+      <stop offset="100%" stop-color="#221438"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#bg)"/>
+  <circle cx="200" cy="120" r="84" stroke="#ec4899" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M88 118H126L136 106H246L262 116H318V126H260L248 138H216L210 178H190L198 138H154L138 170H118L130 138H88V118Z" fill="#f1f5f9"/>
+  <rect x="168" y="94" width="44" height="10" rx="4" fill="#ec4899"/>
+  <text x="24" y="34" fill="#f472b6" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="1.5">SMG / SHOTGUN / LMG</text>
+</svg>

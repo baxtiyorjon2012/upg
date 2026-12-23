@@ -1247,7 +1247,7 @@
                 (item, idx) => `
             <div class="cart-item">
                 <div class="cart-item__left">
-                    <img class="cart-item__thumb" src="${resolveAsset(item.img)}" alt="${item.name}">
+                    <img class="cart-item__thumb" src="${resolveAsset(item.img)}" alt="${item.name}" width="800" height="600" loading="lazy" decoding="async">
                     <div class="cart-item__info">
                         <strong>${item.name}</strong>
                         <span class="cart-item__variant">${item.variant}</span>
@@ -1464,7 +1464,7 @@
                 return `
                     <a class="category-card" href="#products" data-cat-filter="${cat.id}">
                         <span class="category-card__img">
-                            <img src="${resolveAsset(cat.img)}" alt="${cat.title}">
+                            <img src="${resolveAsset(cat.img)}" alt="${cat.title}" width="800" height="600" loading="lazy" decoding="async">
                         </span>
                         <span class="category-card__info">
                             <span class="category-card__title">${cat.title}</span>
@@ -1533,7 +1533,7 @@
                     return `
                     <article class="product" data-product-id="${p.id}" tabindex="0" aria-label="${p.name} — ma'lumot olish">
                         <div class="product__media">
-                            <img src="${resolveAsset(p.img)}" alt="${p.name}" loading="lazy">
+                            <img src="${resolveAsset(p.img)}" alt="${p.name}" width="800" height="600" loading="lazy" decoding="async">
                             <div class="product__badges">
                                 <span class="product__sale">-${sale}%</span>
                                 <span class="product__energy">${p.badge}</span>
@@ -1582,7 +1582,7 @@
                 .map(
                     (p) => `
                 <div class="recent-card" data-recent-id="${p.id}" role="button" tabindex="0">
-                    <img src="${resolveAsset(p.img)}" alt="${p.name}">
+                    <img src="${resolveAsset(p.img)}" alt="${p.name}" width="800" height="600" loading="lazy" decoding="async">
                     <div>
                         <strong>${p.name}</strong>
                         <span>${money(p.price)}</span>
@@ -1627,6 +1627,12 @@
         function openProductModal(productId) {
             const p = PRODUCTS.find((item) => item.id === productId);
             if (!p || !modalBackdrop) return;
+            modalBackdrop.dataset.mode = 'product';
+            if (installmentPillsEl) installmentPillsEl.hidden = false;
+            const stepper = modalBackdrop.querySelector('.qty-stepper');
+            if (stepper) stepper.hidden = false;
+            if (modalFavBtn) modalFavBtn.hidden = false;
+            if (modalAddBtn) modalAddBtn.textContent = 'Savatga qo‘shish';
             currentModalProduct = p;
             modalQty = 1;
             modalMonths = 12;
@@ -1740,7 +1746,7 @@
                                     (p) => `
                                 <td>
                                     <div class="compare-head-card">
-                                        <img src="${resolveAsset(p.img)}" alt="${p.name}">
+                                        <img src="${resolveAsset(p.img)}" alt="${p.name}" width="800" height="600" loading="lazy" decoding="async">
                                         <strong>${p.name}</strong>
                                         <button type="button" class="btn btn--primary" style="padding:8px 12px;font-size:12px;" data-compare-add="${p.id}">+ Savatga</button>
                                     </div>
@@ -1907,6 +1913,15 @@
         }
         if (modalAddBtn) {
             modalAddBtn.addEventListener('click', () => {
+                if (modalBackdrop && modalBackdrop.dataset.mode === 'arsenal') {
+                    const ammo = modalAddBtn.dataset.arsenalFilterAmmo;
+                    if (ammo && ammo !== '—') {
+                        const targetPill = document.querySelector(`[data-ammo-filter="${ammo}"]`);
+                        if (targetPill) targetPill.click();
+                    }
+                    closeProductModal();
+                    return;
+                }
                 if (!currentModalProduct) return;
                 addToCart(currentModalProduct.id, selectedVariant, modalQty);
                 closeProductModal();
@@ -1955,7 +1970,7 @@
                                 .map(
                                     (item, idx) => `
                                 <div class="cart-page-row">
-                                    <img src="${resolveAsset(item.img)}" alt="${item.name}">
+                                    <img src="${resolveAsset(item.img)}" alt="${item.name}" width="800" height="600" loading="lazy" decoding="async">
                                     <div>
                                         <h3>${item.name}</h3>
                                         <p>Rang: ${item.variant} • Dona narxi: ${money(item.price)}</p>
@@ -2212,8 +2227,230 @@
         });
     }
 
+    // ---------- Taktik O'yin Arsenali (Barcha Qurollar va Patronlar) ----------
+    const ARSENAL_ITEMS = [
+        // AR (Avtomatlar)
+        { id: 'ar-m416', name: 'M416', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '5.56mm', dmg: 40, mag: '30 / 40', speed: '880 m/s', spawn: 'Xarita', img: 'images/arsenal-ar.svg', desc: 'Eng muvozanatli va mashhur avtomat. To‘liq obveslar (kompensator, vertikal tutqich, taktik qimmat) bilan uzoq masofaga ham juda aniq otadi.' },
+        { id: 'ar-akm', name: 'AKM', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '7.62mm', dmg: 47, mag: '30 / 40', speed: '715 m/s', spawn: 'Xarita', img: 'images/arsenal-ar.svg', desc: 'Kuchli 7.62mm zararga ega klassik avtomat. Yaqin va o‘rta masofadagi janglarda dushmanni tez yiqitadi.' },
+        { id: 'ar-beryl', name: 'Beryl M762', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '7.62mm', dmg: 44, mag: '30 / 40', speed: '740 m/s', spawn: 'Xarita', img: 'images/arsenal-ar.svg', desc: 'Yuqori o‘q otish tezligi va 7.62mm zarari tufayli yaqin masofada eng xavfli avtomatlardan biri.' },
+        { id: 'ar-scar', name: 'SCAR-L', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '5.56mm', dmg: 41, mag: '30 / 40', speed: '870 m/s', spawn: 'Xarita', img: 'images/arsenal-ar.svg', desc: 'Past tepishi (recoil) va qulay nazorati bilan yangi hamda tajribali o‘yinchilar uchun ajoyib 5.56mm avtomat.' },
+        { id: 'ar-groza', name: 'Groza', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '7.62mm', dmg: 47, mag: '30 / 40', speed: '715 m/s', spawn: 'Airdrop 🪂', img: 'images/arsenal-ar.svg', desc: 'Faqat Airdrop dan tushadigan maxsus avtomat. 7.62mm kuchi va SMG tezligini birlashtirgan.' },
+        { id: 'ar-aug', name: 'AUG A3', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '5.56mm', dmg: 41, mag: '30 / 40', speed: '890 m/s', spawn: 'Xarita', img: 'images/arsenal-ar.svg', desc: 'Tez o‘q uchishi va yuqori barqarorligi bilan mashhur bullpup avtomat.' },
+        { id: 'ar-qbz', name: 'QBZ95', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '5.56mm', dmg: 41, mag: '30 / 40', speed: '870 m/s', spawn: 'Sanhok', img: 'images/arsenal-ar.svg', desc: 'Sanhok xaritasiga xos SCAR-L o‘rnini bosuvchi aniq 5.56mm avtomat.' },
+        { id: 'ar-g36c', name: 'G36C', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '5.56mm', dmg: 41, mag: '30 / 40', speed: '870 m/s', spawn: 'Vikendi', img: 'images/arsenal-ar.svg', desc: 'Qorli Vikendi xaritasida keng tarqalgan barqaror avtomat.' },
+        { id: 'ar-m16a4', name: 'M16A4', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '5.56mm', dmg: 43, mag: '30 / 40', speed: '900 m/s', spawn: 'Xarita', img: 'images/arsenal-ar.svg', desc: 'Yakka (Single) va 3 tali (Burst) rejimda otuvchi, juda tez o‘q uchiradigan avtomat.' },
+        { id: 'ar-mutant', name: 'Mk47 Mutant', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '7.62mm', dmg: 49, mag: '20 / 30', speed: '780 m/s', spawn: 'Xarita', img: 'images/arsenal-ar.svg', desc: '2 tali Burst va yakka otishda DMR ga yaqin yuqori zarar beruvchi 7.62mm qurol.' },
+        { id: 'ar-ace32', name: 'ACE32', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '7.62mm', dmg: 43, mag: '30 / 40', speed: '720 m/s', spawn: 'Xarita', img: 'images/arsenal-ar.svg', desc: 'Beryl dan ko‘ra yumshoqroq nazoratga ega zamonaviy 7.62mm avtomat.' },
+        { id: 'ar-famas', name: 'FAMAS', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '5.56mm', dmg: 39, mag: '30', speed: '925 m/s', spawn: 'Airdrop 🪂', img: 'images/arsenal-ar.svg', desc: '900 RPM gacha rekord tezlikda o‘q uzadigan Airdrop avtomati.' },
+        { id: 'ar-k2', name: 'K2', cat: 'ar', catLabel: 'AR (Avtomat)', ammo: '5.56mm', dmg: 41, mag: '30 / 40', speed: '880 m/s', spawn: 'Taego', img: 'images/arsenal-ar.svg', desc: 'Taego xaritasidagi universal 5.56mm avtomat.' },
+
+        // Snayper (SR)
+        { id: 'sr-awm', name: 'AWM', cat: 'sr', catLabel: 'Snayper (SR)', ammo: '.300 Magnum', dmg: 105, mag: '5 / 7', speed: '945 m/s', spawn: 'Airdrop 🪂', img: 'images/arsenal-sniper.svg', desc: 'Eng qudratli snayper vintovkasi! 3-darajali shlemni ham bitta aniq bosh zarbasi bilan yorib o‘tadi.' },
+        { id: 'sr-kar98k', name: 'Kar98k', cat: 'sr', catLabel: 'Snayper (SR)', ammo: '7.62mm', dmg: 79, mag: '5', speed: '760 m/s', spawn: 'Xarita', img: 'images/arsenal-sniper.svg', desc: 'Klassik bolt-action snayper. 2-darajali shlemga bitta o‘q bilan yiqitadi.' },
+        { id: 'sr-m24', name: 'M24', cat: 'sr', catLabel: 'Snayper (SR)', ammo: '7.62mm', dmg: 75, mag: '5 / 7', speed: '790 m/s', spawn: 'Xarita', img: 'images/arsenal-sniper.svg', desc: 'Kar98k ga qaraganda tezroq qayta o‘qlanadigan va o‘q uchishi tekisroq zamonaviy snayper.' },
+        { id: 'sr-mosin', name: 'Mosin-Nagant', cat: 'sr', catLabel: 'Snayper (SR)', ammo: '7.62mm', dmg: 79, mag: '5', speed: '760 m/s', spawn: 'Erangel/Vikendi', img: 'images/arsenal-sniper.svg', desc: 'Kar98k bilan bir xil balistika va zararga ega klassik snayper.' },
+        { id: 'sr-win94', name: 'Win94', cat: 'sr', catLabel: 'Snayper (SR)', ammo: '.45 ACP', dmg: 66, mag: '8', speed: '760 m/s', spawn: 'Miramar/Karakin', img: 'images/arsenal-sniper.svg', desc: 'O‘ziga o‘rnatilgan 2.7x pritselga ega tez qayta o‘qlanuvchi lever-action vintovka.' },
+        { id: 'sr-lynx', name: 'Lynx AMR', cat: 'sr', catLabel: 'Snayper (SR)', ammo: '.50 BMG', dmg: 118, mag: '10', speed: '1150 m/s', spawn: 'Airdrop 🪂', img: 'images/arsenal-sniper.svg', desc: 'Anti-material .50 BMG snayper! BRDM zirhli mashinasi va o‘yinchilarga dahshatli zarar yetkazadi.' },
+
+        // DMR
+        { id: 'dmr-mk14', name: 'Mk14 EBR', cat: 'dmr', catLabel: 'DMR', ammo: '7.62mm', dmg: 61, mag: '10 / 20', speed: '853 m/s', spawn: 'Airdrop 🪂', img: 'images/arsenal-sniper.svg', desc: 'Avtomatik (Full-Auto) rejimga ham ega bo‘lgan eng kuchli Airdrop DMR quroli.' },
+        { id: 'dmr-slr', name: 'SLR', cat: 'dmr', catLabel: 'DMR', ammo: '7.62mm', dmg: 56, mag: '10 / 20', speed: '840 m/s', spawn: 'Xarita', img: 'images/arsenal-sniper.svg', desc: 'Xaritada topiladigan eng kuchli 7.62mm yarim-avtomat snayper.' },
+        { id: 'dmr-sks', name: 'SKS', cat: 'dmr', catLabel: 'DMR', ammo: '7.62mm', dmg: 53, mag: '10 / 20', speed: '800 m/s', spawn: 'Xarita', img: 'images/arsenal-sniper.svg', desc: 'Ko‘p obves tushadigan ishonchli 7.62mm DMR.' },
+        { id: 'dmr-mini14', name: 'Mini 14', cat: 'dmr', catLabel: 'DMR', ammo: '5.56mm', dmg: 48, mag: '20 / 30', speed: '990 m/s', spawn: 'Xarita', img: 'images/arsenal-sniper.svg', desc: '990 m/s ultra-tez o‘q uchishi va 20 talik magazini bilan harakatdagi nishonni urish uchun eng zo‘r.' },
+        { id: 'dmr-mk12', name: 'Mk12', cat: 'dmr', catLabel: 'DMR', ammo: '5.56mm', dmg: 50, mag: '20 / 30', speed: '930 m/s', spawn: 'Taego/Xarita', img: 'images/arsenal-sniper.svg', desc: 'Yotib otganda bipod tufayli deyarli tepmaydigan 5.56mm DMR.' },
+        { id: 'dmr-qbu', name: 'QBU', cat: 'dmr', catLabel: 'DMR', ammo: '5.56mm', dmg: 48, mag: '10 / 20', speed: '945 m/s', spawn: 'Sanhok', img: 'images/arsenal-sniper.svg', desc: 'Sanhok xaritasida Mini 14 o‘rnida chiqadigan bipodli aniq DMR.' },
+        { id: 'dmr-vss', name: 'VSS', cat: 'dmr', catLabel: 'DMR', ammo: '9mm', dmg: 43, mag: '10 / 20', speed: '330 m/s', spawn: 'Xarita', img: 'images/arsenal-sniper.svg', desc: 'Ichki ovoz o‘chirgich (glushitel) va 4x pritsel o‘rnatilgan maxfiy 9mm qurol.' },
+
+        // SMG
+        { id: 'smg-ump45', name: 'UMP45', cat: 'smg', catLabel: 'SMG', ammo: '.45 ACP', dmg: 42, mag: '25 / 35', speed: '360 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: 'O‘q tepishi deyarli yo‘q, yaqin va o‘rta masofada o‘ta barqaror .45 ACP SMG.' },
+        { id: 'smg-vector', name: 'Vector', cat: 'smg', catLabel: 'SMG', ammo: '9mm', dmg: 31, mag: '19 / 33', speed: '350 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: 'Aql bovar qilmas o‘q otish tezligiga ega — kengaytirilgan magazin bilan bir zumda yiqitadi.' },
+        { id: 'smg-uzi', name: 'Micro UZI', cat: 'smg', catLabel: 'SMG', ammo: '9mm', dmg: 26, mag: '25 / 35', speed: '350 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: 'Uy ichida va yaqin masofada eng tezkor 9mm pistolet-pulemyot.' },
+        { id: 'smg-bizon', name: 'PP-19 Bizon', cat: 'smg', catLabel: 'SMG', ammo: '9mm', dmg: 35, mag: '53', speed: '408 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: 'Boshidanoq 53 talik ulkan baraban magazini bilan chiqadigan 9mm SMG.' },
+        { id: 'smg-tommy', name: 'Tommy Gun (Thompson)', cat: 'smg', catLabel: 'SMG', ammo: '.45 ACP', dmg: 40, mag: '30 / 50', speed: '280 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: '50 talik kengaytirilgan baraban magazini tushadigan klassik .45 ACP SMG.' },
+        { id: 'smg-mp5k', name: 'MP5K', cat: 'smg', catLabel: 'SMG', ammo: '9mm', dmg: 33, mag: '30 / 40', speed: '400 m/s', spawn: 'Vikendi/Karakin', img: 'images/arsenal-smg.svg', desc: 'To‘liq obveslar bilan juda aniq otadigan taktik 9mm SMG.' },
+        { id: 'smg-p90', name: 'P90', cat: 'smg', catLabel: 'SMG', ammo: '5.7mm', dmg: 35, mag: '50', speed: '716 m/s', spawn: 'Airdrop 🪂', img: 'images/arsenal-smg.svg', desc: '5.7mm maxsus patronli, lazer va 50 talik magazini bor eng kuchli Airdrop SMG.' },
+
+        // Shotgun
+        { id: 'sg-dbs', name: 'DBS', cat: 'shotgun', catLabel: 'Shotgun', ammo: '12 Gauge', dmg: 234, mag: '14', speed: '360 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: '14 ta 12 Gauge patron sig‘adigan, ketma-ket 2 o‘q uzadigan eng xavfli yaqin masofa shotgani.' },
+        { id: 'sg-s12k', name: 'S12K', cat: 'shotgun', catLabel: 'Shotgun', ammo: '12 Gauge', dmg: 216, mag: '5 / 8', speed: '350 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: 'Yarim-avtomat va tez qayta o‘qlanadigan magazinli shotgun.' },
+        { id: 'sg-s686', name: 'S686', cat: 'shotgun', catLabel: 'Shotgun', ammo: '12 Gauge', dmg: 234, mag: '2', speed: '370 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: 'Ikki stvolli klassik shotgun — soniyada 2 ta dahshatli zarba.' },
+        { id: 'sg-s1897', name: 'S1897', cat: 'shotgun', catLabel: 'Shotgun', ammo: '12 Gauge', dmg: 216, mag: '5', speed: '360 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: '5 ta patronli pompalik klassik 12 Gauge shotgun.' },
+        { id: 'sg-o12', name: 'O12', cat: 'shotgun', catLabel: 'Shotgun', ammo: '12 Gauge', dmg: 95, mag: '20', speed: '420 m/s', spawn: 'Deston', img: 'images/arsenal-smg.svg', desc: 'Yaxlit slug o‘q uzuvchi va 20 talik magazinga ega avtomatik shotgun.' },
+
+        // LMG
+        { id: 'lmg-mg3', name: 'MG3', cat: 'lmg', catLabel: 'LMG (Pulemyot)', ammo: '7.62mm', dmg: 42, mag: '75', speed: '820 m/s', spawn: 'Airdrop 🪂', img: 'images/arsenal-ar.svg', desc: '660 yoki 990 RPM tezlikda o‘t ochadigan, mashinalarni soniyada portlatuvchi Airdrop pulemyoti.' },
+        { id: 'lmg-m249', name: 'M249', cat: 'lmg', catLabel: 'LMG (Pulemyot)', ammo: '5.56mm', dmg: 41, mag: '75 / 150', speed: '915 m/s', spawn: 'Xarita', img: 'images/arsenal-ar.svg', desc: '150 tagacha patron sig‘adigan, otryadlarni bosib turish uchun eng zo‘r 5.56mm pulemyot.' },
+        { id: 'lmg-dp28', name: 'DP-28', cat: 'lmg', catLabel: 'LMG (Pulemyot)', ammo: '7.62mm', dmg: 52, mag: '47', speed: '840 m/s', spawn: 'Xarita', img: 'images/arsenal-ar.svg', desc: '47 talik diskli va yotib otganda lazerdek aniq 7.62mm pulemyot.' },
+
+        // Pistolet & Boshqa (Sidearms, Crossbow, Flare Gun, Melee, Throwables)
+        { id: 'sd-deagle', name: 'Deagle (Desert Eagle)', cat: 'sidearm', catLabel: 'Pistolet', ammo: '.45 ACP', dmg: 62, mag: '7 / 10', speed: '450 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: 'Eng kuchli pistolet — 2 ta bosh zarbasi bilan 3-darajali shlemni ham yorib o‘tadi.' },
+        { id: 'sd-p18c', name: 'P18C', cat: 'sidearm', catLabel: 'Pistolet', ammo: '9mm', dmg: 23, mag: '17 / 25', speed: '375 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: 'To‘liq avtomatik (Full-Auto) rejimda otadigan tezkor 9mm pistolet.' },
+        { id: 'sd-skorpion', name: 'Skorpion', cat: 'sidearm', catLabel: 'Pistolet', ammo: '9mm', dmg: 22, mag: '20 / 40', speed: '350 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: '40 talik magazin va to‘liq obveslar tushadigan mini-avtomat pistolet.' },
+        { id: 'sd-p92', name: 'P92', cat: 'sidearm', catLabel: 'Pistolet', ammo: '9mm', dmg: 34, mag: '15 / 20', speed: '380 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: '15 o‘qli klassik 9mm pistolet.' },
+        { id: 'sd-p1911', name: 'P1911', cat: 'sidearm', catLabel: 'Pistolet', ammo: '.45 ACP', dmg: 42, mag: '7 / 12', speed: '250 m/s', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: 'Yarim-avtomat .45 ACP klassik pistolet.' },
+        { id: 'sd-r1895', name: 'R1895', cat: 'sidearm', catLabel: 'Pistolet', ammo: '7.62mm', dmg: 64, mag: '7', speed: '330 m/s', spawn: 'Erangel', img: 'images/arsenal-smg.svg', desc: '7.62mm patronli kuchli revolver.' },
+        { id: 'sd-r45', name: 'R45', cat: 'sidearm', catLabel: 'Pistolet', ammo: '.45 ACP', dmg: 65, mag: '6', speed: '330 m/s', spawn: 'Miramar/Sanhok', img: 'images/arsenal-smg.svg', desc: 'Tez qayta o‘qlanadigan .45 ACP revolver.' },
+        { id: 'sd-sawed', name: 'Sawed-Off', cat: 'sidearm', catLabel: 'Pistolet', ammo: '12 Gauge', dmg: 176, mag: '2', speed: '330 m/s', spawn: 'Miramar/Xarita', img: 'images/arsenal-smg.svg', desc: 'Pistolet o‘rniga taqiladigan ikki stvolli ixcham shotgun.' },
+        { id: 'sd-crossbow', name: 'Crossbow (Arbalet)', cat: 'sidearm', catLabel: 'Maxsus qurol', ammo: 'Bolt', dmg: 105, mag: '1', speed: '160 m/s', spawn: 'Xarita', img: 'images/arsenal-sniper.svg', desc: 'Mutlaqo tovushsiz va 3-darajali shlemni bitta zarbada yiqituvchi maxsus qurol.' },
+        { id: 'sd-flaregun', name: 'Flare Gun (Signal pistoleti)', cat: 'sidearm', catLabel: 'Maxsus qurol', ammo: 'Flare', dmg: 0, mag: '1', speed: '300 m/s', spawn: 'Xarita (Noyob)', img: 'images/arsenal-ammo.svg', desc: 'Zona ichida osmonga otilganda maxsus Airdrop, zona tashqarisida esa BRDM zirhli mashinasini chaqiradi.' },
+        { id: 'sd-pan', name: 'Pan (Qovurdoq Tova)', cat: 'sidearm', catLabel: 'Yaqin jang', ammo: '—', dmg: 80, mag: '—', speed: '—', spawn: 'Xarita', img: 'images/arsenal-smg.svg', desc: 'Afsonaviy tova! Orqadan keladigan har qanday o‘qni (hatto AWM ni ham) to‘sib qoladi.' },
+        { id: 'sd-frag', name: 'Frag / Smoke / Molotov to‘plami', cat: 'sidearm', catLabel: 'Granatalar', ammo: '—', dmg: 100, mag: '—', speed: '—', spawn: 'Xarita', img: 'images/arsenal-ammo.svg', desc: 'Oskolka granatasi, tutunli Smoke, olovli Molotov va ko‘r qiluvchi Stun granatalari.' },
+
+        // Patronlar (Barcha kalibrlar)
+        { id: 'ammo-556', name: '5.56mm Patron (Yashil quti)', cat: 'ammo', catLabel: 'Patron (Caliber)', ammo: '5.56mm', dmg: '40–50', mag: '30 dona / quti', speed: '870–990 m/s', spawn: 'Xarita', img: 'images/arsenal-ammo.svg', desc: 'M416, SCAR-L, AUG, Mini 14, M249, QBZ, G36C, M16A4, Mk12, QBU, FAMAS va K2 qurollari uchun asosiy tezkor o‘q.' },
+        { id: 'ammo-762', name: '7.62mm Patron (Qizil-jigarrang)', cat: 'ammo', catLabel: 'Patron (Caliber)', ammo: '7.62mm', dmg: '43–79', mag: '30 dona / quti', speed: '715–853 m/s', spawn: 'Xarita', img: 'images/arsenal-ammo.svg', desc: 'AKM, Beryl M762, Groza, Kar98k, M24, Mosin, SKS, SLR, Mk14, DP-28, MG3, Mutant, ACE32 va R1895 uchun og‘ir zarbali o‘q.' },
+        { id: 'ammo-9mm', name: '9mm Patron (Sariq quti)', cat: 'ammo', catLabel: 'Patron (Caliber)', ammo: '9mm', dmg: '22–43', mag: '30 dona / quti', speed: '330–408 m/s', spawn: 'Xarita', img: 'images/arsenal-ammo.svg', desc: 'Vector, Micro UZI, PP-19 Bizon, MP5K, VSS, P92, P18C va Skorpion uchun yengil patron.' },
+        { id: 'ammo-45acp', name: '.45 ACP Patron (Ko‘k quti)', cat: 'ammo', catLabel: 'Patron (Caliber)', ammo: '.45 ACP', dmg: '40–66', mag: '30 dona / quti', speed: '250–760 m/s', spawn: 'Xarita', img: 'images/arsenal-ammo.svg', desc: 'UMP45, Tommy Gun, Win94, Deagle, P1911 va R45 uchun kuchli zarbali o‘q.' },
+        { id: 'ammo-300', name: '.300 Magnum Patron', cat: 'ammo', catLabel: 'Patron (Caliber)', ammo: '.300 Magnum', dmg: '105', mag: '20 dona / Airdrop', speed: '945 m/s', spawn: 'Airdrop 🪂', img: 'images/arsenal-ammo.svg', desc: 'Faqat Airdrop dan AWM snayperi bilan birga tushadigan eng mashhur og‘ir snayper patroni.' },
+        { id: 'ammo-12g', name: '12 Gauge (Shotgun patroni)', cat: 'ammo', catLabel: 'Patron (Caliber)', ammo: '12 Gauge', dmg: '176–234', mag: '10 dona / quti', speed: '330–420 m/s', spawn: 'Xarita', img: 'images/arsenal-ammo.svg', desc: 'DBS, S12K, S686, S1897, O12 va Sawed-Off uchun 9 ta sochma o‘qli patron.' },
+        { id: 'ammo-57', name: '5.7mm Patron (P90 maxsus)', cat: 'ammo', catLabel: 'Patron (Caliber)', ammo: '5.7mm', dmg: '35', mag: '200 dona / Airdrop', speed: '716 m/s', spawn: 'Airdrop 🪂', img: 'images/arsenal-ammo.svg', desc: 'Faqat P90 bilan Airdrop dan tushadigan yuqori tezlikdagi zirh teshuvchi patron.' },
+        { id: 'ammo-50bmg', name: '.50 BMG Patron (Lynx AMR)', cat: 'ammo', catLabel: 'Patron (Caliber)', ammo: '.50 BMG', dmg: '118', mag: '10 dona / Airdrop', speed: '1150 m/s', spawn: 'Airdrop 🪂', img: 'images/arsenal-ammo.svg', desc: 'Lynx AMR uchun mashina va zirhli texnikani ham teshuvchi o‘ta og‘ir kalibr.' },
+        { id: 'ammo-bolt', name: 'Bolt (Arbalet o‘qi)', cat: 'ammo', catLabel: 'Patron (Caliber)', ammo: 'Bolt', dmg: '105', mag: '5 dona / quti', speed: '160 m/s', spawn: 'Xarita', img: 'images/arsenal-ammo.svg', desc: 'Arbalet (Crossbow) uchun tovushsiz va kuchli zarbali o‘q.' },
+        { id: 'ammo-flare', name: 'Flare (Signal patroni)', cat: 'ammo', catLabel: 'Patron (Caliber)', ammo: 'Flare', dmg: 'Airdrop chaqiruv', mag: '1 dona', speed: '300 m/s', spawn: 'Xarita (Noyob)', img: 'images/arsenal-ammo.svg', desc: 'Flare Gun uchun Airdrop yoki BRDM chaqiruvchi maxsus signal patroni.' }
+    ];
+
+    function initArsenalSection() {
+        const grid = document.getElementById('arsenalGrid');
+        const tabsEl = document.getElementById('arsenalTabs');
+        const ammoBar = document.getElementById('ammoBar');
+        const searchEl = document.getElementById('arsenalSearch');
+        const emptyEl = document.getElementById('arsenalEmpty');
+        if (!grid) return;
+
+        let activeCat = 'all';
+        let activeAmmo = 'all';
+
+        function renderArsenal() {
+            const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+            const items = ARSENAL_ITEMS.filter((item) => {
+                const matchCat = activeCat === 'all' || item.cat === activeCat;
+                const matchAmmo = activeAmmo === 'all' || item.ammo === activeAmmo;
+                const matchQ =
+                    !q ||
+                    item.name.toLowerCase().includes(q) ||
+                    item.catLabel.toLowerCase().includes(q) ||
+                    item.ammo.toLowerCase().includes(q) ||
+                    item.desc.toLowerCase().includes(q);
+                return matchCat && matchAmmo && matchQ;
+            });
+
+            if (emptyEl) emptyEl.hidden = items.length > 0;
+            grid.innerHTML = items
+                .map((item) => {
+                    const isAirdrop = item.spawn.includes('Airdrop');
+                    const isAmmo = item.cat === 'ammo';
+                    return `
+                    <article class="arsenal-card" data-arsenal-id="${item.id}" tabindex="0">
+                        <div class="arsenal-card__media">
+                            <img src="${resolveAsset(item.img)}" alt="${item.name}" loading="lazy">
+                            <div class="arsenal-card__badges">
+                                <span class="arsenal-badge ${isAmmo ? 'arsenal-badge--ammo' : ''}">${item.catLabel}</span>
+                                ${isAirdrop ? `<span class="arsenal-badge arsenal-badge--airdrop">${item.spawn}</span>` : `<span class="arsenal-badge">${item.ammo}</span>`}
+                            </div>
+                        </div>
+                        <div class="arsenal-card__body">
+                            <h3>${item.name}</h3>
+                            <div class="arsenal-card__meta">
+                                <span class="arsenal-stat-pill">💥 Zarar: ${item.dmg}</span>
+                                <span class="arsenal-stat-pill">🔋 ${item.mag}</span>
+                            </div>
+                            <div class="arsenal-card__foot">
+                                <span>Kalibr: ${item.ammo}</span>
+                                <span>Batafsil →</span>
+                            </div>
+                        </div>
+                    </article>`;
+                })
+                .join('');
+        }
+
+        if (tabsEl) {
+            tabsEl.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-arsenal-cat]');
+                if (!btn) return;
+                activeCat = btn.dataset.arsenalCat;
+                tabsEl.querySelectorAll('.arsenal-tab').forEach((b) => b.classList.toggle('is-active', b === btn));
+                renderArsenal();
+            });
+        }
+
+        if (ammoBar) {
+            ammoBar.addEventListener('click', (e) => {
+                const pill = e.target.closest('[data-ammo-filter]');
+                if (!pill) return;
+                activeAmmo = pill.dataset.ammoFilter;
+                ammoBar.querySelectorAll('.ammo-pill').forEach((p) => p.classList.toggle('is-active', p === pill));
+                renderArsenal();
+            });
+        }
+
+        if (searchEl) searchEl.addEventListener('input', renderArsenal);
+
+        grid.addEventListener('click', (e) => {
+            const card = e.target.closest('[data-arsenal-id]');
+            if (!card) return;
+            const item = ARSENAL_ITEMS.find((x) => x.id === card.dataset.arsenalId);
+            if (!item) return;
+
+            const modalBackdrop = document.getElementById('productModalBackdrop');
+            if (!modalBackdrop) return;
+            modalBackdrop.dataset.mode = 'arsenal';
+            const instPills = document.getElementById('installmentPills');
+            if (instPills) instPills.hidden = true;
+            const stepper = modalBackdrop.querySelector('.qty-stepper');
+            if (stepper) stepper.hidden = true;
+            const favBtn = document.getElementById('modalFavBtn');
+            if (favBtn) favBtn.hidden = true;
+
+            document.getElementById('modalImg').src = resolveAsset(item.img);
+            document.getElementById('modalImg').alt = item.name;
+            document.getElementById('modalSale').textContent = item.ammo;
+            document.getElementById('modalEnergy').textContent = item.spawn;
+            document.getElementById('modalBrand').textContent = 'O‘YIN ARSENALI';
+            document.getElementById('modalCategory').textContent = item.catLabel;
+            document.getElementById('modalTitle').textContent = item.name;
+            document.getElementById('modalRating').innerHTML = `🎯 <span>Virtual o‘yin xususiyatlari va statistikasi</span>`;
+            document.getElementById('modalPrice').textContent = item.cat === 'ammo' ? `${item.ammo} Kalibr` : `Zarar: ${item.dmg}`;
+            document.getElementById('modalOldPrice').textContent = '';
+            document.getElementById('modalSave').textContent = `Chiqish joyi: ${item.spawn}`;
+            document.getElementById('modalInstallment').textContent = `Magazin / Quti: ${item.mag} • Uchish tezligi: ${item.speed}`;
+            document.getElementById('modalDesc').textContent = item.desc;
+            document.getElementById('modalHighlights').innerHTML = [
+                `Patron turi (kalibr): ${item.ammo}`,
+                `O‘yin ichidagi zarari: ${item.dmg}`,
+                `O‘yin ensiklopediyasi ma’lumoti`
+            ]
+                .map((t) => `<li>${t}</li>`)
+                .join('');
+            document.getElementById('modalVariants').innerHTML = `<span class="variant-pill is-selected">${item.catLabel}</span>`;
+            document.getElementById('modalSpecs').innerHTML = [
+                ['Nomi', item.name],
+                ['Turi', item.catLabel],
+                ['Patron turi', item.ammo],
+                ['Zarar (Damage)', String(item.dmg)],
+                ['Sig‘imi', item.mag],
+                ['O‘q tezligi', item.speed]
+            ]
+                .map(([k, v]) => `<div class="spec-item"><span>${k}</span><strong>${v}</strong></div>`)
+                .join('');
+
+            const addBtn = document.getElementById('modalAddBtn');
+            if (addBtn) {
+                addBtn.dataset.arsenalFilterAmmo = item.ammo;
+                addBtn.textContent = item.ammo && item.ammo !== '—' ? `${item.ammo} qurollarini filtrlash` : 'Yopish';
+            }
+            modalBackdrop.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        renderArsenal();
+    }
+
     initCommonShell();
-    if (PAGE === 'home') initHomePage();
+    if (PAGE === 'home') {
+        initHomePage();
+        initArsenalSection();
+    }
     if (PAGE === 'cart') initCartPage();
     if (PAGE === 'checkout') initCheckoutPage();
 })();
